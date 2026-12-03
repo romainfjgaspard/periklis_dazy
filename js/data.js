@@ -21,8 +21,9 @@
  *   references  people: names; note: how to reach them
  *   reviews     intro; items of { originalLanguage, quote, source }; links. A quote is shown as
  *               written in its original language, and labelled as a translation in any other.
- *   logbook     the passages of js/logbook.js as a table, newest first; the block holds the words
- *               around them: intro, column names, and the roles, purposes, rigs and sea states.
+ *   logbook     the passages of js/logbook.js on a map, then as a table folded under it, newest
+ *               first; the block holds the words around them: intro, map, column names, and the
+ *               roles, purposes and their groups, rigs and sea states.
  * A figure's value is a text, or { logbook, roundTo }: the total of a logbook column, rounded.
  *
  * Flags of the hoists use the Latin letters of the International Code of Signals, so the Greek
@@ -517,7 +518,6 @@ window.CV_DATA = {
           // logged them, and the intro says so.
           type: "logbook",
           title: { en: "Logbook", fr: "Livre de bord", el: "Ημερολόγιο πλεύσης", es: "Cuaderno de bitácora", de: "Logbuch" },
-          recentPassages: 10,
           intro: {
             en: "{passages} passages logged since {firstYear}: {miles} nautical miles, {days} days at sea and {nightHours} hours of night sailing. Routes appear as he logged them.",
             fr: "{passages} navigations consignées depuis {firstYear} : {miles} milles nautiques, {days} jours en mer et {nightHours} heures de navigation de nuit. Les itinéraires sont repris tels qu’il les a notés, en anglais.",
@@ -544,12 +544,60 @@ window.CV_DATA = {
             es: "{passages}, {miles} millas",
             de: "{passages}, {miles} sm",
           },
-          earlier: {
-            en: "Earlier years, {from}–{to}: {passages}",
-            fr: "Années précédentes, {from}–{to} : {passages}",
-            el: "Προηγούμενα χρόνια, {from}–{to}: {passages}",
-            es: "Años anteriores, {from}–{to}: {passages}",
-            de: "Frühere Jahre, {from}–{to}: {passages}",
+          map: {
+            label: {
+              en: "Map of the logbook: {cruises} cruises as discs on their home port, {passages} passages as their route by sea. The table below lists every one.",
+              fr: "Carte du livre de bord : {cruises} croisières en disques sur leur port d’attache, {passages} traversées selon leur route par mer. Le tableau en dessous les reprend toutes.",
+              el: "Χάρτης του ημερολογίου: {cruises} κρουαζιέρες ως δίσκοι στο λιμάνι αφετηρίας τους, {passages} πλόες στη θαλάσσια διαδρομή τους. Ο πίνακας από κάτω τους παραθέτει όλους.",
+              es: "Mapa del cuaderno: {cruises} cruceros como discos en su puerto base, {passages} travesías según su ruta por mar. La tabla de abajo las recoge todas.",
+              de: "Karte des Logbuchs: {cruises} Törns als Scheiben auf ihrem Heimathafen, {passages} Überfahrten auf ihrem Seeweg. Die Tabelle darunter führt alle auf.",
+            },
+            colourBy: { en: "Colour by", fr: "Couleur selon", el: "Χρώμα κατά", es: "Color según", de: "Farbe nach" },
+            axes: {
+              role: { en: "Role", fr: "Poste", el: "Θέση", es: "Puesto", de: "Funktion" },
+              purpose: { en: "Purpose", fr: "Objet", el: "Σκοπός", es: "Motivo", de: "Zweck" },
+            },
+            viewGroup: { en: "Map view", fr: "Vue de la carte", el: "Προβολή χάρτη", es: "Vista del mapa", de: "Kartenansicht" },
+            views: {
+              all: { en: "All seas", fr: "Toutes les mers", el: "Όλες οι θάλασσες", es: "Todos los mares", de: "Alle Meere" },
+              greece: { en: "Greece", fr: "Grèce", el: "Ελλάδα", es: "Grecia", de: "Griechenland" },
+            },
+            cruise: {
+              en: "Cruise out of a home port and back: the area of the disc follows the miles",
+              fr: "Croisière au départ d’un port et retour : la surface du disque suit les milles",
+              el: "Κρουαζιέρα με αφετηρία και επιστροφή σε λιμάνι: το εμβαδόν του δίσκου ακολουθεί τα μίλια",
+              es: "Crucero con salida y regreso a un puerto: el área del disco sigue las millas",
+              de: "Törn ab einem Hafen und zurück: die Fläche der Scheibe folgt den Meilen",
+            },
+            discMiles: { en: "{miles} nm", fr: "{miles} milles", el: "{miles} ν.μ.", es: "{miles} millas", de: "{miles} sm" },
+            passage: {
+              en: "Passage from port to port",
+              fr: "Traversée d’un port à un autre",
+              el: "Πλους από λιμάνι σε λιμάνι",
+              es: "Travesía de un puerto a otro",
+              de: "Überfahrt von Hafen zu Hafen",
+            },
+            routes: {
+              en: "Passages follow the shortest way by sea between the logged ports, and the Atlantic crossing the trade wind route.",
+              fr: "Les traversées suivent le plus court chemin par mer entre les ports notés, et la transatlantique la route des alizés.",
+              el: "Οι πλόες ακολουθούν τη συντομότερη θαλάσσια διαδρομή ανάμεσα στα καταγεγραμμένα λιμάνια, και ο διάπλους του Ατλαντικού τη διαδρομή των αληγών ανέμων.",
+              es: "Las travesías siguen el camino más corto por mar entre los puertos anotados, y la del Atlántico la ruta de los alisios.",
+              de: "Die Überfahrten folgen dem kürzesten Seeweg zwischen den eingetragenen Häfen, die Atlantiküberquerung der Passatroute.",
+            },
+            failed: {
+              en: "The map could not load. The table below lists every passage.",
+              fr: "La carte n’a pas pu se charger. Le tableau en dessous reprend toutes les navigations.",
+              el: "Ο χάρτης δεν φορτώθηκε. Ο πίνακας από κάτω παραθέτει όλους τους πλόες.",
+              es: "El mapa no se ha podido cargar. La tabla de abajo recoge todas las travesías.",
+              de: "Die Karte konnte nicht geladen werden. Die Tabelle darunter führt alle Törns auf.",
+            },
+          },
+          table: {
+            en: "Every passage, as a table: {passages}",
+            fr: "Toutes les navigations, en tableau : {passages}",
+            el: "Όλοι οι πλόες, σε πίνακα: {passages}",
+            es: "Todas las travesías, en tabla: {passages}",
+            de: "Alle Törns als Tabelle: {passages}",
           },
           columns: {
             when: { en: "Date", fr: "Date", el: "Ημερομηνία", es: "Fecha", de: "Datum" },
@@ -576,6 +624,21 @@ window.CV_DATA = {
             regatta: { en: "Regatta", fr: "Régate", el: "Ρεγκάτα", es: "Regata", de: "Regatta" },
             teaching: { en: "Teaching sailing", fr: "Enseignement de la voile", el: "Διδασκαλία ιστιοπλοΐας", es: "Enseñanza de la vela", de: "Segelunterricht" },
             travelling: { en: "Travelling", fr: "Voyage", el: "Ταξίδι", es: "Viaje", de: "Reise" },
+          },
+          // The map colours a passage by one of three groups of purposes.
+          purposeGroups: {
+            guests: {
+              label: { en: "Charters and tours", fr: "Charters et tournées", el: "Ναυλώσεις και περιοδείες", es: "Chárteres y giras", de: "Charter und Tourneen" },
+              purposes: ["charter", "flotilla", "circusTour", "bandTour"],
+            },
+            passages: {
+              label: { en: "Deliveries and voyages", fr: "Convoyages et voyages", el: "Μεταφορές σκαφών και ταξίδια", es: "Traslados y viajes", de: "Überführungen und Reisen" },
+              purposes: ["delivery", "travelling"],
+            },
+            training: {
+              label: { en: "Training and racing", fr: "Formation et régates", el: "Εκπαίδευση και αγώνες", es: "Formación y regatas", de: "Ausbildung und Regatten" },
+              purposes: ["learning", "teaching", "regatta"],
+            },
           },
           rigs: {
             sloop: { en: "sloop", fr: "sloop", el: "σλουπ", es: "balandro", de: "Slup" },

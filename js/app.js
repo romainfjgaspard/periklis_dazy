@@ -36,8 +36,11 @@
   let language = defaultLanguage;
   let currentId = null;
   let scrollSaveTimer = 0;
-  // The earlier years of the logbook stay open or folded when the language changes.
-  let earlierLogbookOpen = false;
+  // The logbook map, its colour axis and its table survive a change of language as the reader left
+  // them: the map is created once and moved into each new rendering.
+  let logbookMap = null;
+  let logbookAxis = "role";
+  let logbookTableOpen = false;
 
   // ---------------------------------------------------------------- translation
 
@@ -350,18 +353,14 @@
     }
   }
 
-  /** One table per group of years; every table has the same columns, so the groups line up. */
-  function logbookTable(block, years, { headerHidden }) {
+  /** The passages grouped by year, each year opened by a row with its total. */
+  function logbookTable(block, years) {
     const numberClass = (column) => (LOGBOOK_NUMBERS.has(column) ? "logbook__number" : null);
     return h(
       "table",
       { className: "logbook__table" },
       h("colgroup", null, LOGBOOK_COLUMNS.map((column) => h("col", { className: `logbook__col logbook__col--${column}` }))),
-      h(
-        "thead",
-        { className: headerHidden ? "visually-hidden" : null },
-        h("tr", null, LOGBOOK_COLUMNS.map((column) => h("th", { scope: "col", className: numberClass(column) }, t(block.columns[column]))))
-      ),
+      h("thead", null, h("tr", null, LOGBOOK_COLUMNS.map((column) => h("th", { scope: "col", className: numberClass(column) }, t(block.columns[column]))))),
       years.map(({ year, passages }) =>
         h(
           "tbody",
@@ -402,10 +401,159 @@
     );
   }
 
+  // ---------------------------------------------------------------- logbook map
+
+  // The map colours the marks by role, or by group of purposes.
+  const LOGBOOK_AXES = ["role", "purpose"];
+  // Miles of the discs that show the scale of the cruises.
+  const LOGBOOK_SCALE_MILES = [100, 500, 2500];
+
+  function purposeGroup(block, purpose) {
+    return Object.keys(block.purposeGroups).find((key) => block.purposeGroups[key].purposes.includes(purpose));
+  }
+
+  /** A mark's class on each axis; the stylesheet colours the one of the axis shown. */
+  function markClasses(block, passage) {
+    return `logbook-map__role--${passage.role} logbook-map__group--${purposeGroup(block, passage.purpose)}`;
+  }
+
+  /** What the map tells of a passage under the pointer, in the current language. */
+  function describePassage(block, passage) {
+    const when = [formatPeriod(passage.from, passage.to), passage.days ? plural(block.dayCount, passage.days) : null];
+    const role = [t(block.roles[passage.role]), passage.crew ? plural(block.crewCount, passage.crew) : null];
+    const facts = [
+      [block.columns.boat, [passage.boat, passage.model, t(block.rigs[passage.rig])].filter(Boolean).join(", ")],
+      [block.columns.role, role.filter(Boolean).join(", ")],
+      [block.map.axes.purpose, t(block.purposes[passage.purpose])],
+      [block.columns.miles, passage.miles],
+      [block.columns.nightHours, passage.nightHours],
+      [block.columns.maxGust, passage.maxGust],
+    ].filter(([, value]) => value !== null && value !== "");
+    return h(
+      "div",
+      { className: "logbook-tip" },
+      h("strong", { className: "logbook-tip__route", lang: "en" }, passage.route),
+      h("span", { className: "logbook-tip__when" }, when.filter(Boolean).join(", ")),
+      h(
+        "dl",
+        { className: "logbook-tip__facts" },
+        facts.map(([label, value]) => [h("dt", null, t(label)), h("dd", null, typeof value === "number" ? formatNumber(value) : value)])
+      )
+    );
+  }
+
+  function logbookMapInstance(block) {
+    if (!logbookMap && window.LogbookMap) {
+      logbookMap = window.LogbookMap.create({
+        marks: logbook.passages.map((passage) => ({ passage, className: markClasses(block, passage) })),
+        describe: (passage) => describePassage(block, passage),
+      });
+      logbookMap.setAxis(logbookAxis);
+    }
+    return logbookMap;
+  }
+
+  /** The keys of one axis; both axes are rendered in the same place and one is shown. */
+  function logbookKeys(block, axis) {
+    const keys =
+      axis === "role"
+        ? Object.keys(block.roles).map((key) => [`logbook-map__role--${key}`, t(block.roles[key])])
+        : Object.keys(block.purposeGroups).map((key) => [`logbook-map__group--${key}`, t(block.purposeGroups[key].label)]);
+    return h(
+      "ul",
+      { className: "logbook-map__keys", dataset: { axis } },
+      keys.map(([className, label]) => h("li", { className: `logbook-map__key ${className}` }, h("span", { className: "logbook-map__swatch", "aria-hidden": "true" }), label))
+    );
+  }
+
+  /** Three discs at the scale of the map, with their miles. */
+  function logbookScale(block) {
+    const radii = LOGBOOK_SCALE_MILES.map((miles) => window.LogbookMap.discRadius(miles));
+    return h(
+      "span",
+      { className: "logbook-map__scale" },
+      LOGBOOK_SCALE_MILES.map((miles, index) => {
+        const size = Math.ceil(radii[index] * 2 + 2);
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+        svg.setAttribute("width", size);
+        svg.setAttribute("height", size);
+        svg.setAttribute("aria-hidden", "true");
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", size / 2);
+        circle.setAttribute("cy", size / 2);
+        circle.setAttribute("r", radii[index]);
+        svg.append(circle);
+        return h("span", { className: "logbook-map__scale-step" }, svg, fill(t(block.map.discMiles), { miles: formatNumber(miles) }));
+      })
+    );
+  }
+
+  function renderLogbookMap(block, passages) {
+    const map = logbookMapInstance(block);
+    if (!map) return null;
+    const cruises = passages.filter((passage) => passage.track?.cruise).length;
+    map.setLabel(fill(t(block.map.label), { cruises: formatNumber(cruises), passages: formatNumber(passages.length - cruises) }));
+
+    const legend = h(
+      "div",
+      { className: "logbook-map__legend" },
+      h("div", { className: "logbook-map__axes", dataset: { showing: logbookAxis } }, LOGBOOK_AXES.map((axis) => logbookKeys(block, axis))),
+      h(
+        "ul",
+        { className: "logbook-map__shapes" },
+        h("li", { className: "logbook-map__shape" }, logbookScale(block), h("span", null, t(block.map.cruise))),
+        h(
+          "li",
+          { className: "logbook-map__shape logbook-map__shape--passage" },
+          h("span", { className: "logbook-map__line-key", "aria-hidden": "true" }),
+          h("span", null, t(block.map.passage))
+        )
+      )
+    );
+
+    const axisButtons = LOGBOOK_AXES.map((axis) =>
+      h("button", { type: "button", className: "logbook-map__choice", "aria-pressed": String(axis === logbookAxis), dataset: { axis } }, t(block.map.axes[axis]))
+    );
+    const axisGroup = h(
+      "div",
+      { className: "logbook-map__control", role: "group", "aria-labelledby": "logbook-colour-by" },
+      h("span", { className: "logbook-map__control-label", id: "logbook-colour-by" }, t(block.map.colourBy)),
+      axisButtons
+    );
+    axisGroup.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-axis]");
+      if (!button) return;
+      logbookAxis = button.dataset.axis;
+      map.setAxis(logbookAxis);
+      legend.querySelector(".logbook-map__axes").dataset.showing = logbookAxis;
+      for (const other of axisButtons) other.setAttribute("aria-pressed", String(other === button));
+    });
+
+    const viewGroup = h(
+      "div",
+      { className: "logbook-map__control", role: "group", "aria-label": t(block.map.viewGroup) },
+      ["all", ...window.LogbookMap.views].map((view) => h("button", { type: "button", className: "logbook-map__choice", dataset: { view } }, t(block.map.views[view])))
+    );
+    viewGroup.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-view]");
+      if (button) map.fit(button.dataset.view);
+    });
+
+    return h(
+      "div",
+      { className: "logbook-map" },
+      h("div", { className: "logbook-map__controls" }, axisGroup, viewGroup),
+      h("div", { className: "logbook-map__frame" }, map.element, h("p", { className: "logbook-map__failed" }, t(block.map.failed))),
+      legend,
+      h("p", { className: "logbook-map__note" }, t(block.map.routes))
+    );
+  }
+
   /**
-   * The logbook of js/logbook.js, newest first and grouped by year. The latest years, enough of them
-   * to hold `block.recentPassages`, are open; the earlier ones fold under a summary placed above
-   * them, so that opening it only adds content below the clicked line.
+   * The logbook of js/logbook.js: an intro with its totals, the map, and every passage in a table
+   * folded under it, newest first and grouped by year. The summary sits above the table, so that
+   * opening it only adds content below the clicked line.
    */
   function renderLogbook(block) {
     const passages = logbook.passages
@@ -420,11 +568,6 @@
       if (years.at(-1)?.year !== year) years.push({ year, passages: [] });
       years.at(-1).passages.push(passage);
     }
-    let recentCount = 0;
-    let shown = 0;
-    while (recentCount < years.length && shown < block.recentPassages) shown += years[recentCount++].passages.length;
-    const recent = years.slice(0, recentCount);
-    const earlier = years.slice(recentCount);
 
     const intro = fill(t(block.intro), {
       passages: formatNumber(passages.length),
@@ -433,24 +576,16 @@
       days: formatNumber(logbookTotal(passages, "days")),
       nightHours: formatNumber(logbookTotal(passages, "nightHours")),
     });
-    let folded = null;
-    if (earlier.length > 0) {
-      const earlierCount = earlier.reduce((total, group) => total + group.passages.length, 0);
-      folded = h(
-        "details",
-        { className: "logbook__earlier", open: earlierLogbookOpen },
-        h(
-          "summary",
-          { className: "logbook__toggle" },
-          fill(t(block.earlier), { from: String(earlier.at(-1).year), to: String(earlier[0].year), passages: plural(block.passageCount, earlierCount) })
-        ),
-        logbookTable(block, earlier, { headerHidden: true })
-      );
-      folded.addEventListener("toggle", () => {
-        earlierLogbookOpen = folded.open;
-      });
-    }
-    return [h("p", { className: "block__text block__text--intro" }, intro), logbookTable(block, recent, { headerHidden: false }), folded];
+    const table = h(
+      "details",
+      { className: "logbook__all", open: logbookTableOpen },
+      h("summary", { className: "logbook__toggle" }, fill(t(block.table), { passages: plural(block.passageCount, passages.length) })),
+      logbookTable(block, years)
+    );
+    table.addEventListener("toggle", () => {
+      logbookTableOpen = table.open;
+    });
+    return [h("p", { className: "block__text block__text--intro" }, intro), renderLogbookMap(block, passages), table];
   }
 
   const BLOCK_RENDERERS = {

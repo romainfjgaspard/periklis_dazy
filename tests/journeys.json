@@ -64,11 +64,15 @@
       ]
     },
     {
-      "name": "logbook-earlier-years",
+      "name": "logbook-map-and-table",
       "start": "?lang=fr#sailing",
       "steps": [
-        { "name": "open the earlier years", "click": "#profile-sailing .logbook__earlier > summary", "target": "stay", "grows": true },
-        { "name": "fold them again", "click": "#profile-sailing .logbook__earlier > summary", "target": "stay", "grows": true }
+        { "name": "colour by purpose", "click": "#profile-sailing .logbook-map__choice[data-axis=purpose]", "target": "stay" },
+        { "name": "show Greece", "click": "#profile-sailing .logbook-map__choice[data-view=greece]", "target": "stay" },
+        { "name": "show every sea", "click": "#profile-sailing .logbook-map__choice[data-view=all]", "target": "stay" },
+        { "name": "colour by role", "click": "#profile-sailing .logbook-map__choice[data-axis=role]", "target": "stay" },
+        { "name": "open the table", "click": "#profile-sailing .logbook__all > summary", "target": "stay", "grows": true },
+        { "name": "fold it again", "click": "#profile-sailing .logbook__all > summary", "target": "stay", "grows": true }
       ]
     }
   ]

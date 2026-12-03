@@ -86,6 +86,14 @@
 
   --signal-blue: #1f4e9c;
 
+  /* The logbook map: a chart's sea and land, and three mark colours checked for colour blindness
+   * against both (dataviz palette validator, all pairs). */
+  --map-sea: #f3ede2;
+  --map-land: #e4d9c5;
+  --map-1: #d62f2f;
+  --map-2: #1f4e9c;
+  --map-3: #178a74;
+
   --font-display: "CV Display", "Arial Narrow", sans-serif;
   --font-text: "CV Text", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -830,8 +838,7 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 }
 
 /*
- * Logbook: one table for the latest years, and one for the earlier years under a summary. Both
- * share their column widths, so the folded years line up with the open ones. The days of a passage
+ * Logbook: a map, then every passage in one table folded under a summary. The days of a passage
  * show under its date and the crew under the role. Below 75rem, too narrow for the route, every
  * passage becomes a card whose figures carry their column name, two cards a row from 48rem.
  */
@@ -955,8 +962,8 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   font-weight: 600;
 }
 
-.logbook__earlier {
-  margin-top: 1.25rem;
+.logbook__all {
+  margin-top: 1.75rem;
 }
 
 /* The summary keeps the same words open or closed: only the chevron turns. */
@@ -984,7 +991,7 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   border-left: 0.55rem solid var(--accent);
 }
 
-.logbook__earlier[open] > .logbook__toggle::before {
+.logbook__all[open] > .logbook__toggle::before {
   transform: rotate(90deg);
 }
 
@@ -992,12 +999,10 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   color: var(--accent);
 }
 
-.logbook__earlier[open] > .logbook__toggle {
-  border-bottom-color: transparent;
-}
-
-.logbook__earlier tbody:first-of-type .logbook__year th {
-  padding-top: 0.5rem;
+.logbook__all[open] > .logbook__toggle {
+  margin-bottom: 1rem;
+  border-bottom-width: 1px;
+  border-bottom-color: var(--rule);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1006,8 +1011,296 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   }
 }
 
-.visually-hidden,
-.logbook__table thead.visually-hidden {
+/*
+ * Logbook map. A mark carries one class per colour axis, and the axis the map shows (its data-axis)
+ * sets --mark from one of them; the legend's keys use the same classes. The keys of both axes share
+ * one grid cell and one shows, so that switching axis moves nothing on the page.
+ */
+.logbook-map {
+  margin-top: 1.5rem;
+}
+
+[data-axis="role"] .logbook-map__role--skipper,
+[data-axis="purpose"] .logbook-map__group--guests {
+  --mark: var(--map-1);
+}
+[data-axis="role"] .logbook-map__role--firstMate,
+[data-axis="purpose"] .logbook-map__group--passages {
+  --mark: var(--map-2);
+}
+[data-axis="role"] .logbook-map__role--crew,
+[data-axis="purpose"] .logbook-map__group--training {
+  --mark: var(--map-3);
+}
+
+.logbook-map__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.logbook-map__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.logbook-map__control-label {
+  margin-right: 0.375rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.logbook-map__choice {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--rule);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.logbook-map__choice:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.logbook-map__choice[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Its own stacking context: Leaflet's panes, up to z-index 1000, stay under the docked navigation. */
+.logbook-map__frame {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--rule);
+}
+
+/* Two classes, to win over Leaflet's own .leaflet-container, loaded after this sheet. */
+.logbook-map__frame .logbook-map__canvas {
+  height: clamp(22rem, 55vw, 34rem);
+  background: var(--map-sea);
+  font-family: var(--font-text);
+}
+
+.logbook-map__failed {
+  display: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 1.5rem;
+  place-content: center;
+  color: var(--muted);
+  text-align: center;
+}
+
+.logbook-map__canvas[data-state="failed"] + .logbook-map__failed {
+  display: grid;
+}
+
+.logbook-map__mark {
+  stroke: var(--mark, var(--ink-soft));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logbook-map__line {
+  fill: none;
+  stroke-width: 2px;
+}
+
+.logbook-map__disc {
+  fill: var(--mark, var(--ink-soft));
+  fill-opacity: 0.16;
+  stroke-width: 1.5px;
+}
+
+.logbook-map__line.is-active {
+  stroke-width: 4px;
+}
+
+.logbook-map__disc.is-active {
+  fill-opacity: 0.34;
+  stroke-width: 2.5px;
+}
+
+.logbook-map__frame .leaflet-tooltip.logbook-map__tooltip {
+  width: max-content;
+  max-width: 18rem;
+  padding: 0.6rem 0.75rem 0.65rem;
+  border: 0;
+  border-left: 4px solid var(--mark, var(--ink));
+  border-radius: 3px;
+  background: var(--paper);
+  box-shadow: 0 2px 10px rgb(20 20 20 / 0.2);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.logbook-map__frame .leaflet-tooltip-top.logbook-map__tooltip::before {
+  border-top-color: var(--paper);
+}
+
+.logbook-tip__route,
+.logbook-tip__when {
+  display: block;
+}
+
+.logbook-tip__route {
+  font-weight: 700;
+}
+
+.logbook-tip__when {
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+}
+
+.logbook-tip__facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.15rem 0.75rem;
+  margin: 0;
+}
+
+.logbook-tip__facts dt {
+  color: var(--muted);
+}
+
+.logbook-tip__facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.logbook-map__frame .leaflet-bar a {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.logbook-map__frame .leaflet-bar a:hover {
+  background: var(--paper-deep);
+}
+
+.logbook-map__frame .leaflet-control-attribution {
+  background: rgb(243 237 226 / 0.85);
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+.logbook-map__frame .leaflet-control-attribution a {
+  color: var(--ink-soft);
+}
+
+.logbook-map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  margin-top: 0.85rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.logbook-map__axes {
+  display: grid;
+}
+
+.logbook-map__keys,
+.logbook-map__shapes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logbook-map__keys {
+  grid-area: 1 / 1;
+}
+
+/* The scale of the discs on the left, the passage line on the right, even alone on its line. */
+.logbook-map__shapes {
+  flex: 1 1 100%;
+  justify-content: space-between;
+  gap: 0.75rem 2.5rem;
+}
+
+.logbook-map__shape--passage {
+  margin-left: auto;
+}
+
+.logbook-map__axes:not([data-showing="role"]) > [data-axis="role"],
+.logbook-map__axes:not([data-showing="purpose"]) > [data-axis="purpose"] {
+  visibility: hidden;
+}
+
+.logbook-map__key,
+.logbook-map__shape {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logbook-map__swatch {
+  flex: none;
+  width: 1.25rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--mark);
+}
+
+.logbook-map__scale {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.logbook-map__scale-step {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.logbook-map__scale circle {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+}
+
+.logbook-map__line-key {
+  flex: none;
+  width: 1.75rem;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ink-soft);
+}
+
+.logbook-map__note {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1053,8 +1346,8 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
     padding: 1.5rem 0 0.45rem;
   }
 
-  .logbook__earlier tbody:first-of-type .logbook__year th {
-    padding-top: 0.5rem;
+  .logbook__table tbody:first-of-type .logbook__year th {
+    padding-top: 0;
   }
 
   .logbook__table .logbook__passage {

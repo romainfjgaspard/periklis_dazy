@@ -3,6 +3,7 @@
   "private": true,
   "description": "Static three-profile CV site for GitHub Pages. No build step: the site is index.html, css/, js/ and fonts/.",
   "scripts": {
+    "basemap": "node scripts/build-basemap.mjs",
     "logbook": "node scripts/update-logbook.mjs",
     "test:stability": "node ../../../../copilot-agents-lib/skills/frontend-interaction-stability/scripts/interaction-stability.mjs tests/journeys.json --out tests/report"
   },
@@ -11,6 +12,8 @@
     "@fontsource-variable/dm-sans": "5.3.0",
     "@fontsource/anton": "5.3.0",
     "@fontsource/fira-sans-extra-condensed": "5.3.0",
-    "@playwright/test": "1.65.2"
+    "@playwright/test": "1.65.2",
+    "leaflet": "1.9.4",
+    "mapshaper": "0.8.17"
   }
 }
