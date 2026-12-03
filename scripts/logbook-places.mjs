@@ -43,6 +43,8 @@ export const POINTS = {
   "Paxos": [39.2, 20.2],
   "Poros": [37.495, 23.48],
   "Preveza": [38.955, 20.75],
+  // Off the mouth of the bay, which the map's coarse coast closes.
+  "Santiago de Cuba": [19.95, -75.87],
   "Souda": [35.5, 24.2],
   "Sporades": [39.13, 23.6],
   "Syros": [37.44, 24.955],
@@ -56,10 +58,11 @@ export const POINTS = {
   "trade winds, mid-Atlantic": [17.5, -42.0],
 };
 
-// Words of the logbook that name the same place in two spellings, or misspell a word.
-export const ALIASES = { egina: "aigina", egine: "aigina", crusing: "cruising", lefkada: "lefkas" };
-
-// Keyed by the itinerary as logged, in lower case, with " - " between places and ALIASES applied.
+// Keyed by the itinerary as the page shows it, in lower case: update-logbook.mjs puts " - " between
+// places and sets the sheet's spelling slips right before it looks an itinerary up here.
+//
+// A passage whose logged mileage is well short of its route by sea is noted, as it points to a wrong
+// port; mileageChecked marks one whose ports are right, and whose mileage was logged another way.
 export const ITINERARIES = {
   "aigina - aigina": { cruise: "Aegina" },
   "aigina - corfu": { passage: ["Aegina", "Corfu"] },
@@ -76,27 +79,27 @@ export const ITINERARIES = {
   "cruising tenerife": { cruise: "Tenerife" },
   "cuba - cancun": { passage: ["Cienfuegos", "Cancun"] },
   "derry, n. ireland - cherbourg, france": { passage: ["Derry", "Cherbourg"] },
-  "gran canaria - guadalupe": { passage: ["Gran Canaria", "south of Gran Canaria", "trade winds, off the Cape Verde islands", "trade winds, mid-Atlantic", "Guadeloupe"] },
-  "guadalupe - cuba": { passage: ["Guadeloupe", "Cienfuegos"] },
+  "gran canaria - guadeloupe": { passage: ["Gran Canaria", "south of Gran Canaria", "trade winds, off the Cape Verde islands", "trade winds, mid-Atlantic", "Guadeloupe"] },
+  "guadeloupe - cuba": { passage: ["Guadeloupe", "Santiago de Cuba"] },
   "kefalonia, lefkas, zante, greece": { cruise: "Ionian islands" },
   "lagos - sevilla round trip": { cruise: "Lagos" },
   "lanzarote - gran canaria": { passage: ["Lanzarote", "Gran Canaria"] },
   "lavrio - ag. anna": { passage: ["Lavrio", "Agia Anna"] },
   "lavrio - lavrio": { cruise: "Lavrio" },
-  "lefkas - paxous": { passage: ["Lefkas", "Paxos"] },
+  "lefkas - paxos": { passage: ["Lefkas", "Paxos"] },
   "lefkas - preveza, greece": { passage: ["Lefkas", "Preveza"] },
   "lisbon - lanzarote": { passage: ["Lisbon", "Lanzarote"] },
   "milina - limni evias": { passage: ["Milina", "Limni"] },
   "paros - messina": { passage: ["Paros", "Messina"] },
   "paros weekly cruises": { cruise: "Paros" },
   "poros weekly cruise": { cruise: "Poros" },
-  // The logbook gives no place for this one-day course; it was taught in the month of his
-  // instructor course on Aegina.
-  "sailing course": { cruise: "Aegina" },
+  // A one-day course, sailed out of Nea Peramos; the logbook gives no place for it.
+  "sailing course": { cruise: "Nea Peramos" },
   "souda - palaiochora": { passage: ["Souda", "Palaiochora"] },
   "sporades greece": { cruise: "Sporades" },
   "syros - aigina": { passage: ["Syros", "Aegina"] },
-  "syros - lavrio": { passage: ["Syros", "Lavrio"] },
+  // Logged as the straight line between the ports, across Kea; the way by sea rounds the islands.
+  "syros - lavrio": { passage: ["Syros", "Lavrio"], mileageChecked: true },
   "syros naxos amorgos syros": { cruise: "Syros" },
   "syros weekly cruise": { cruise: "Syros" },
 };

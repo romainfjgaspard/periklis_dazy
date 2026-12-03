@@ -12,17 +12,20 @@
  *
  * Every role, purpose, rig and sea state of the sheet must have a key below, translated in the
  * logbook block of js/data.js; the script stops on any value it does not know, so that nothing is
- * published half translated. Run it from the repository root, then commit js/logbook.js.
+ * published half translated. Spelling slips of the sheet are set right here, on the way to the
+ * page, and the sheet stays as he keeps it. Run the script from the repository root, then commit
+ * js/logbook.js.
  *
  * Every itinerary must also be placed in scripts/logbook-places.mjs, which gives the map a home port
  * for a cruise, and the ports of a passage; scripts/sea-routes.mjs then finds the way by sea between
  * them, on the land of js/basemap.js. The script stops on an itinerary it cannot place or route, and
  * notes a passage whose logged mileage is well short of the shortest way between its ports, which
- * points to a wrong port. --check-routes routes every passage of logbook-places.mjs without reading
- * the sheet, and lists each route's length.
+ * points to a wrong port, unless logbook-places.mjs marks that mileage as checked. --check-routes
+ * routes every passage of logbook-places.mjs without reading the sheet, and lists each route's
+ * length.
  */
 import { writeFileSync } from "node:fs";
-import { ALIASES, ITINERARIES, POINTS } from "./logbook-places.mjs";
+import { ITINERARIES, POINTS } from "./logbook-places.mjs";
 import { landProblems, loadLand, routeLength, seaRoute } from "./sea-routes.mjs";
 
 const OUTPUT = "js/logbook.js";
@@ -57,6 +60,23 @@ const RIGS = { sloop: "sloop", ketch: "ketch", cat: "catamaran", catamaran: "cat
 const SEA_STATES = ["calm", "smooth", "slight", "moderate", "rough", "very rough", "high"];
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+// Spelling slips of the sheet, set right on the page. Words of an itinerary, in lower case: one
+// spelling per place, the one the logbook uses most, places in English, and common words in lower
+// case.
+const ROUTE_WORDS = {
+  crusing: "Cruising",
+  egina: "Aigina",
+  egine: "Aigina",
+  lefkada: "Lefkas",
+  paxous: "Paxos",
+  amorgos: "Amorgos",
+  guadalupe: "Guadeloupe",
+  weekly: "weekly",
+  cruises: "cruises",
+};
+// Boat models, in lower case, as the builders name them.
+const MODELS = { "sun odyssey 45": "Sun Odyssey 45", "gibsea 126": "Gibsea 126", "gibsea 9.6": "Gibsea 96", "560 grand large": "560 Grand Large" };
 
 function fail(message) {
   console.error(`update-logbook: ${message}`);
@@ -134,13 +154,21 @@ function rig(raw, line) {
   return lookup(RIGS, words, "rig", line);
 }
 
-function itineraryKey(raw) {
+/** An itinerary as the page shows it: its places joined by " - ", and ROUTE_WORDS set right. */
+function routeText(raw) {
   return clean(raw)
-    .toLowerCase()
     .replace(/\s*-\s*/g, " - ")
-    .split(" ")
-    .map((word) => ALIASES[word] ?? word)
-    .join(" ");
+    .replace(/\p{L}+/gu, (word) => ROUTE_WORDS[word.toLowerCase()] ?? word);
+}
+
+/** Every word of a boat's name starts with a capital, as a name's words do. */
+function boatName(raw) {
+  return clean(raw).replace(/(^|\s)(\p{Ll})/gu, (_, space, letter) => space + letter.toUpperCase());
+}
+
+function modelName(raw) {
+  const model = clean(raw);
+  return MODELS[model.toLowerCase()] ?? model;
 }
 
 function point(name, where) {
@@ -241,9 +269,11 @@ async function main() {
   for (const [offset, row] of rows.slice(headerIndex + 1).entries()) {
     const line = headerIndex + offset + 2;
     if (!clean(row[at.boat])) continue;
+    const route = routeText(row[at.route]);
+    const key = route.toLowerCase();
     passages.push({
-      boat: clean(row[at.boat]),
-      model: clean(row[at.model]),
+      boat: boatName(row[at.boat]),
+      model: modelName(row[at.model]),
       rig: rig(row[at.rig], line),
       role: lookup(ROLES, row[at.role], "role", line),
       crew: number(row[at.crew], "crew", line),
@@ -253,14 +283,14 @@ async function main() {
       maxGust: number(row[at.maxGust], "max gust", line),
       seaState: seaState(row[at.seaState], line),
       ...period(row[at.date], line),
-      route: clean(row[at.route]),
+      route,
       purpose: lookup(PURPOSES, row[at.purpose], "purpose", line),
       rya: clean(row[at.rya]),
-      track: track(itineraryKey(row[at.route]), `line ${line}`, land),
+      track: track(key, `line ${line}`, land),
     });
-    const { miles, route, track: seaway } = passages.at(-1);
+    const { miles, track: seaway } = passages.at(-1);
     const shortest = seaway.route && routeLength(seaway.route);
-    if (shortest && miles && miles < shortest * SHORT_LOG_RATIO) {
+    if (shortest && miles && miles < shortest * SHORT_LOG_RATIO && !ITINERARIES[key].mileageChecked) {
       console.log(`note: line ${line}, "${route}": ${miles} nm logged, ${Math.round(shortest)} nm by the shortest way between its ports; check them in scripts/logbook-places.mjs`);
     }
   }

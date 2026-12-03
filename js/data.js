@@ -24,11 +24,20 @@
  *   logbook     the passages of js/logbook.js on a map, then as a table folded under it, newest
  *               first; the block holds the words around them: intro, map, column names, and the
  *               roles, purposes and their groups, rigs and sea states.
- * A figure's value is a text, or { logbook, roundTo }: the total of a logbook column, rounded.
+ *
+ * A count of the logbook is { logbook, where, per, roundTo }: the total of the logbook column
+ * `logbook` over the passages whose fields match every field of `where` (all passages without it),
+ * divided by `per`, then rounded to the nearest `roundTo`, or else down to a whole number. A
+ * figure's value is a text or such a count; a log row's duration is a text or such a count with
+ * `unit`, the { one, other } forms of its unit holding {count}.
  *
  * Flags of the hoists use the Latin letters of the International Code of Signals, so the Greek
  * version spells the English words.
  */
+
+// Weeks skippering charters, from the days of the logbook: a figure, and the duration of its log row.
+const skipperCharterWeeks = { logbook: "days", where: { role: "skipper", purpose: "charter" }, per: 7 };
+
 window.CV_DATA = {
   languages: [
     { code: "en", label: "EN", name: "English", flag: "gb" },
@@ -155,7 +164,7 @@ window.CV_DATA = {
         es: "puestos de patrón: chárteres de un día, semanales o más largos, y proyectos culturales o científicos.",
         de: "Stellen als Skipper: Tages-, Wochen- und längere Charter sowie kulturelle oder wissenschaftliche Projekte.",
       },
-      // Miles and days are summed from js/logbook.js, so they follow the logbook.
+      // Miles, days and charter weeks are counted in js/logbook.js, so they follow the logbook.
       figures: [
         {
           value: { logbook: "miles", roundTo: 100 },
@@ -170,7 +179,7 @@ window.CV_DATA = {
           label: { en: "yachts, mainly monohulls", fr: "bateaux, surtout des monocoques", el: "σκάφη, κυρίως μονόγαστρα", es: "barcos, sobre todo monocascos", de: "Yachten, meist Einrumpfboote" },
         },
         {
-          value: "50+",
+          value: skipperCharterWeeks,
           label: { en: "weeks skippering charters", fr: "semaines de charter comme skipper", el: "εβδομάδες ως σκίπερ σε ναυλώσεις", es: "semanas como patrón de chárter", de: "Wochen als Charterskipper" },
         },
       ],
@@ -201,7 +210,13 @@ window.CV_DATA = {
                 es: "Grecia: Cícladas, golfo Sarónico y mar Jónico",
                 de: "Griechenland: Kykladen, Saronischer Golf und Ionisches Meer",
               },
-              duration: { en: "50+ weeks", fr: "50+ semaines", el: "50+ εβδομάδες", es: "50+ semanas", de: "50+ Wochen" },
+              duration: {
+                ...skipperCharterWeeks,
+                unit: {
+                  one: { en: "{count} week", fr: "{count} semaine", el: "{count} εβδομάδα", es: "{count} semana", de: "{count} Woche" },
+                  other: { en: "{count} weeks", fr: "{count} semaines", el: "{count} εβδομάδες", es: "{count} semanas", de: "{count} Wochen" },
+                },
+              },
             },
             {
               when: "2020, 2022",

@@ -218,13 +218,25 @@
     );
   }
 
-  /** A figure's value: a text, or a total of the logbook, rounded to the nearest `roundTo`. */
+  function isLogbookCount(value) {
+    return value !== null && typeof value === "object" && Boolean(value.logbook);
+  }
+
+  /** A count of the logbook, as data.js describes it. */
+  function logbookCount({ logbook: key, where = {}, per = 1, roundTo }) {
+    const passages = logbook.passages.filter((passage) => Object.entries(where).every(([field, value]) => passage[field] === value));
+    const count = logbookTotal(passages, key) / per;
+    return roundTo ? Math.round(count / roundTo) * roundTo : Math.floor(count);
+  }
+
+  /** A figure's value: a text, or a count of the logbook. */
   function figureValue(value) {
-    if (value !== null && typeof value === "object" && value.logbook) {
-      const step = value.roundTo || 1;
-      return formatNumber(Math.round(logbookTotal(logbook.passages, value.logbook) / step) * step);
-    }
-    return t(value);
+    return isLogbookCount(value) ? formatNumber(logbookCount(value)) : t(value);
+  }
+
+  /** A log row's duration: a text, or a count of the logbook in its unit. */
+  function durationText(duration) {
+    return isLogbookCount(duration) ? plural(duration.unit, logbookCount(duration)) : t(duration);
   }
 
   function renderLog(block) {
@@ -248,7 +260,7 @@
             row.detail ? h("p", { className: "log__detail" }, t(row.detail)) : null,
             row.points ? h("ul", { className: "log__points" }, row.points.map((point) => h("li", null, t(point)))) : null
           ),
-          hasDuration ? h("p", { className: "log__duration" }, t(row.duration) || "") : null
+          hasDuration ? h("p", { className: "log__duration" }, (row.duration && durationText(row.duration)) || "") : null
         );
       })
     );
