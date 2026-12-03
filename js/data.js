@@ -16,14 +16,14 @@
  *   list        items: texts
  *   text        text: one paragraph
  *   note        text: one paragraph set apart, for what is available on request
- *   links       items of { label, detail, href }: external pages to listen to or watch
+ *   links       items of { label, detail, href }: external pages to listen to or watch; a work found
+ *               on several platforms takes { label, links: [{ name, href }] } instead, one row for all
  *   references  people: names; note: how to reach them
  *   reviews     intro; items of { originalLanguage, quote, source }; links. A quote is shown as
  *               written in its original language, and labelled as a translation in any other.
  *   logbook     the passages of js/logbook.js as a table, newest first; the block holds the words
  *               around them: intro, column names, and the roles, purposes, rigs and sea states.
  * A figure's value is a text, or { logbook, roundTo }: the total of a logbook column, rounded.
- * The groups of `ashore`, shown at the foot of every profile, take a title, a text and links.
  *
  * Flags of the hoists use the Latin letters of the International Code of Signals, so the Greek
  * version spells the English words.
@@ -51,7 +51,7 @@ window.CV_DATA = {
     },
     email: { en: "Email", fr: "E-mail", el: "Email", es: "Correo", de: "E-Mail" },
     phone: { en: "Phone", fr: "Téléphone", el: "Τηλέφωνο", es: "Teléfono", de: "Telefon" },
-    location: { en: "Based in", fr: "Basé à", el: "Έδρα", es: "Ubicación", de: "Standort" },
+    location: { en: "Based in", fr: "Basé en", el: "Έδρα", es: "Ubicación", de: "Standort" },
     languages: { en: "Languages", fr: "Langues", el: "Γλώσσες", es: "Idiomas", de: "Sprachen" },
     notProvided: { en: "Not provided yet", fr: "Pas encore renseigné", el: "Δεν έχει συμπληρωθεί", es: "Aún sin indicar", de: "Noch nicht angegeben" },
     lookingFor: { en: "Looking for", fr: "Recherche", el: "Αναζητώ", es: "Busco", de: "Suche" },
@@ -102,9 +102,10 @@ window.CV_DATA = {
       de: "Skipper von Beruf, Musiker aus Leidenschaft, Ingenieur von Haus aus.",
     },
     contact: {
-      email: null,
-      phone: null,
-      location: null,
+      email: "periklisdazy@gmail.com",
+      // International format, with no-break spaces so the number never wraps.
+      phone: "+33 6 58 86 29 32",
+      location: { en: "France", fr: "France", el: "Γαλλία", es: "Francia", de: "Frankreich" },
     },
     languages: [
       {
@@ -120,44 +121,18 @@ window.CV_DATA = {
         names: { en: "German", fr: "allemand", el: "γερμανικά", es: "alemán", de: "Deutsch" },
       },
     ],
-  },
-
-  // Shown at the foot of every profile.
-  ashore: [
-    {
+    // Shown under the tagline, since it holds for every profile.
+    approach: {
       title: { en: "How I work", fr: "Ma façon de travailler", el: "Πώς δουλεύω", es: "Cómo trabajo", de: "Wie ich arbeite" },
       text: {
-        en: "Strong interpersonal skills, problem solving, quick learning and adapting, customer oriented.",
-        fr: "Excellent relationnel, résolution de problèmes, apprentissage et adaptation rapides, sens du client.",
-        el: "Ισχυρές διαπροσωπικές δεξιότητες, επίλυση προβλημάτων, γρήγορη μάθηση και προσαρμογή, προσανατολισμός στον πελάτη.",
-        es: "Grandes dotes de relación, resolución de problemas, aprendizaje y adaptación rápidos, orientación al cliente.",
-        de: "Ausgeprägte soziale Kompetenz, Problemlösung, schnelles Lernen und Anpassen, Kundenorientierung.",
+        en: "strong interpersonal skills, problem solving, quick learning and adapting, customer oriented.",
+        fr: "excellent relationnel, résolution de problèmes, apprentissage et adaptation rapides, sens du client.",
+        el: "ισχυρές διαπροσωπικές δεξιότητες, επίλυση προβλημάτων, γρήγορη μάθηση και προσαρμογή, προσανατολισμός στον πελάτη.",
+        es: "grandes dotes de relación, resolución de problemas, aprendizaje y adaptación rápidos, orientación al cliente.",
+        de: "ausgeprägte soziale Kompetenz, Problemlösung, schnelles Lernen und Anpassen, Kundenorientierung.",
       },
     },
-    {
-      title: { en: "Off watch", fr: "Hors quart", el: "Εκτός βάρδιας", es: "Fuera de guardia", de: "Freiwache" },
-      text: {
-        en: "Running, playing music, swimming, travelling, trekking, the great outdoors, cooking.",
-        fr: "Course à pied, musique, natation, voyages, randonnée, grand air, cuisine.",
-        el: "Τρέξιμο, μουσική, κολύμπι, ταξίδια, πεζοπορία, φύση, μαγειρική.",
-        es: "Correr, música, natación, viajes, senderismo, naturaleza, cocina.",
-        de: "Laufen, Musizieren, Schwimmen, Reisen, Trekking, Natur, Kochen.",
-      },
-      links: [
-        {
-          label: { en: "10 km road race in 42′40″", fr: "10 km sur route en 42′40″", el: "10 χλμ. δρόμου σε 42′40″", es: "10 km en ruta en 42′40″", de: "10 km Straßenlauf in 42:40" },
-          detail: {
-            en: "French Athletics Federation results",
-            fr: "Résultats, Fédération française d’athlétisme",
-            el: "Αποτελέσματα, Γαλλική Ομοσπονδία Στίβου",
-            es: "Resultados, Federación Francesa de Atletismo",
-            de: "Ergebnisse, Französischer Leichtathletikverband",
-          },
-          href: "https://www.athle.fr/athletes/1511999/resultats",
-        },
-      ],
-    },
-  ],
+  },
 
   profiles: [
     {
@@ -334,13 +309,19 @@ window.CV_DATA = {
           // languages are translations, and the page says so. Square brackets mark an editor's change:
           // a misspelt name or word, the subject an excerpt leaves out, or […] for words left out.
           type: "reviews",
-          title: { en: "What guests say", fr: "Ce qu’en disent les équipiers", el: "Τι λένε οι επιβάτες", es: "Lo que dicen los viajeros", de: "Was Gäste sagen" },
+          title: {
+            en: "What crews and clients say",
+            fr: "Ce qu’en disent les équipiers et les clients",
+            el: "Τι λένε τα πληρώματα και οι πελάτες",
+            es: "Lo que dicen tripulantes y clientes",
+            de: "Was Crews und Kunden sagen",
+          },
           intro: {
-            en: "Guest reviews of the Cyclades cruises he skippered in 2024 and 2025, as published on the booking sites and on Google. Each source links to its page.",
-            fr: "Avis de voyageurs sur les croisières dans les Cyclades qu’il a menées comme skipper en 2024 et 2025, tels que publiés sur les sites de réservation et sur Google. Chaque source renvoie à sa page.",
-            el: "Κριτικές επιβατών για τις κρουαζιέρες στις Κυκλάδες που κυβέρνησε το 2024 και το 2025, όπως δημοσιεύτηκαν στους ιστότοπους κρατήσεων και στο Google. Κάθε πηγή παραπέμπει στη σελίδα της.",
-            es: "Opiniones de viajeros sobre los cruceros por las Cícladas que patroneó en 2024 y 2025, tal como se publicaron en los sitios de reserva y en Google. Cada fuente enlaza con su página.",
-            de: "Gästebewertungen der Kykladen-Törns, die er 2024 und 2025 skipperte, wie sie auf den Buchungsseiten und bei Google veröffentlicht sind. Jede Quelle verlinkt auf ihre Seite.",
+            en: "Reviews by the crews and clients of the Cyclades cruises he skippered in 2024 and 2025, as published on the booking sites and on Google. Each source links to its page.",
+            fr: "Avis des équipiers et des clients des croisières dans les Cyclades qu’il a menées comme skipper en 2024 et 2025, tels que publiés sur les sites de réservation et sur Google. Chaque source renvoie à sa page.",
+            el: "Κριτικές πληρωμάτων και πελατών για τις κρουαζιέρες στις Κυκλάδες που κυβέρνησε το 2024 και το 2025, όπως δημοσιεύτηκαν στους ιστότοπους κρατήσεων και στο Google. Κάθε πηγή παραπέμπει στη σελίδα της.",
+            es: "Opiniones de tripulantes y clientes sobre los cruceros por las Cícladas que patroneó en 2024 y 2025, tal como se publicaron en los sitios de reserva y en Google. Cada fuente enlaza con su página.",
+            de: "Bewertungen von Crews und Kunden der Kykladen-Törns, die er 2024 und 2025 skipperte, wie sie auf den Buchungsseiten und bei Google veröffentlicht sind. Jede Quelle verlinkt auf ihre Seite.",
           },
           items: [
             {
@@ -583,9 +564,7 @@ window.CV_DATA = {
           roles: {
             skipper: { en: "Skipper", fr: "Skipper", el: "Σκίπερ", es: "Patrón", de: "Skipper" },
             firstMate: { en: "First mate", fr: "Second", el: "Ύπαρχος", es: "Primer oficial", de: "Erster Maat" },
-            secondMate: { en: "Second mate", fr: "Lieutenant", el: "Β΄ ύπαρχος", es: "Segundo oficial", de: "Zweiter Maat" },
             crew: { en: "Crew", fr: "Équipier", el: "Μέλος πληρώματος", es: "Tripulante", de: "Crewmitglied" },
-            student: { en: "Student", fr: "Stagiaire", el: "Εκπαιδευόμενος", es: "Alumno", de: "Kursteilnehmer" },
           },
           purposes: {
             charter: { en: "Charter", fr: "Location avec skipper", el: "Ναύλωση", es: "Chárter", de: "Charter" },
@@ -593,10 +572,10 @@ window.CV_DATA = {
             delivery: { en: "Delivery", fr: "Convoyage", el: "Μεταφορά σκάφους", es: "Traslado", de: "Überführung" },
             flotilla: { en: "Flotilla", fr: "Flottille", el: "Φλοτίλα", es: "Flotilla", de: "Flottille" },
             bandTour: { en: "Jazz band tour", fr: "Tournée d’un groupe de jazz", el: "Περιοδεία τζαζ μπάντας", es: "Gira de una banda de jazz", de: "Tournee einer Jazzband" },
-            private: { en: "Private passage", fr: "Navigation privée", el: "Ιδιωτικός πλους", es: "Travesía privada", de: "Privattörn" },
+            learning: { en: "Learning to sail", fr: "Apprentissage de la voile", el: "Εκμάθηση ιστιοπλοΐας", es: "Aprendizaje de la vela", de: "Segeln lernen" },
             regatta: { en: "Regatta", fr: "Régate", el: "Ρεγκάτα", es: "Regata", de: "Regatta" },
-            school: { en: "Sailing school", fr: "École de voile", el: "Σχολή ιστιοπλοΐας", es: "Escuela de vela", de: "Segelschule" },
-            teaching: { en: "Teaching", fr: "Enseignement", el: "Διδασκαλία", es: "Enseñanza", de: "Ausbildung" },
+            teaching: { en: "Teaching sailing", fr: "Enseignement de la voile", el: "Διδασκαλία ιστιοπλοΐας", es: "Enseñanza de la vela", de: "Segelunterricht" },
+            travelling: { en: "Travelling", fr: "Voyage", el: "Ταξίδι", es: "Viaje", de: "Reise" },
           },
           rigs: {
             sloop: { en: "sloop", fr: "sloop", el: "σλουπ", es: "balandro", de: "Slup" },
@@ -914,37 +893,49 @@ window.CV_DATA = {
           type: "links",
           title: { en: "Listen and watch", fr: "À écouter, à voir", el: "Ακούστε και δείτε", es: "Escuchar y ver", de: "Hören und sehen" },
           items: [
-            { label: "Periklis Dazy", detail: "Deezer", href: "https://www.deezer.com/artist/6955245" },
-            { label: "Cesar B., “The Queen of Bithynia” (feat. Periklis Dazy)", detail: "YouTube", href: "https://www.youtube.com/watch?v=oC4n3jdDhMg" },
+            {
+              label: "Cesar B., “The Queen of Bithynia” (feat. Periklis Dazy)",
+              links: [
+                { name: "YouTube", href: "https://www.youtube.com/watch?v=oC4n3jdDhMg" },
+                { name: "Deezer", href: "https://www.deezer.com/artist/6955245" },
+              ],
+            },
+            { label: "Slow J, “Biza”", detail: "YouTube", href: "https://www.youtube.com/watch?v=YC1NLKTb6H8" },
+            { label: "Mehdi Tayr, “Artiste Fenane”", detail: "YouTube", href: "https://www.youtube.com/watch?v=WPfCQyYbcBQ" },
+            { label: "Midnight Ragoo, “Steeplechase Rag”", detail: "YouTube", href: "https://www.youtube.com/watch?v=ljXBZUVJnsM" },
             {
               label: "Circus I Love You",
               detail: { en: "Website", fr: "Site web", el: "Ιστότοπος", es: "Sitio web", de: "Website" },
               href: { en: "https://circusiloveyou.com/en/", fr: "https://circusiloveyou.com/fr/", el: "https://circusiloveyou.com/en/", es: "https://circusiloveyou.com/en/", de: "https://circusiloveyou.com/en/" },
             },
             {
-              label: { en: "Trankilesha, albums", fr: "Trankilesha, albums", el: "Trankilesha, άλμπουμ", es: "Trankilesha, álbumes", de: "Trankilesha, Alben" },
-              detail: "YouTube",
-              href: "https://www.youtube.com/channel/UCoHKEeMEWETICvYiCHXB0Qg",
+              label: "Trankilesha",
+              links: [
+                { name: "YouTube", href: "https://www.youtube.com/@trankilesha" },
+                { name: "Spotify", href: "https://open.spotify.com/artist/36gugRH36v9Zkf5xQRK5cu" },
+                { name: "AD'HOC", href: "https://www.adhocmusic.com/trankilesha" },
+              ],
             },
-            {
-              label: { en: "Trankilesha, band page", fr: "Trankilesha, page du groupe", el: "Trankilesha, σελίδα του συγκροτήματος", es: "Trankilesha, página del grupo", de: "Trankilesha, Bandseite" },
-              detail: "AD'HOC",
-              href: "https://www.adhocmusic.com/trankilesha",
-            },
-            { label: "Kokowumba and Friends", detail: "YouTube", href: "https://www.youtube.com/watch?v=2ZM70dXNTuk" },
+            { label: "Kokowumba and Friends, “Tala Kumanima”", detail: "YouTube", href: "https://www.youtube.com/watch?v=2ZM70dXNTuk" },
             {
               label: "Double Take Cinematic Circus, Jump Cut",
-              detail: { en: "Website", fr: "Site web", el: "Ιστότοπος", es: "Sitio web", de: "Website" },
-              href: "https://www.doubletakecinematiccircus.com/jumpcut",
-            },
-            {
-              label: { en: "Jump Cut, show credits", fr: "Jump Cut, équipe artistique", el: "Jump Cut, συντελεστές", es: "Jump Cut, ficha artística", de: "Jump Cut, künstlerisches Team" },
-              detail: "Roseta Plasencia",
-              href: "https://rosetaplasencia.com/fr/choregraphe/jump-cut/",
+              links: [
+                { name: { en: "Website", fr: "Site web", el: "Ιστότοπος", es: "Sitio web", de: "Website" }, href: "https://www.doubletakecinematiccircus.com/jumpcut" },
+                {
+                  name: { en: "show credits", fr: "équipe artistique", el: "συντελεστές", es: "ficha artística", de: "künstlerisches Team" },
+                  href: "https://rosetaplasencia.com/fr/choregraphe/jump-cut/",
+                },
+              ],
             },
             { label: "RandoVeloForro", detail: "Instagram", href: "https://www.instagram.com/madame.forro/reel/Cj31PWqI4LV/" },
-            { label: "Baklawa Music, Maghreb Construction", detail: "Spotify", href: "https://open.spotify.com/album/6uEHliPZ0pbxDPoKU7MFIx" },
-            { label: "Trankilesha", detail: "Spotify", href: "https://open.spotify.com/artist/36gugRH36v9Zkf5xQRK5cu" },
+            {
+              label: "Baklawa Music, Maghreb Construction",
+              links: [
+                { name: "Spotify", href: "https://open.spotify.com/album/6uEHliPZ0pbxDPoKU7MFIx" },
+                { name: "SoundCloud", href: "https://soundcloud.com/baklawamusic/sets/album-maghreb-construction" },
+              ],
+            },
+            { label: "Baklawa Music, “Ballade pour Violonicelle”", detail: "YouTube", href: "https://www.youtube.com/watch?v=l3VtZ_eIq3U" },
             { label: "Red Rooms Records", detail: "YouTube", href: "https://www.youtube.com/watch?v=Tk71I5y6XV4" },
           ],
         },

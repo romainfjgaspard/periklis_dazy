@@ -1,7 +1,7 @@
 /*
- * Periklis DAZY, CV. Cream paper, ink, and the colours of the International Code of Signals.
- * Each profile takes its accent from those flags: blue for sailing, red for music, ink with a
- * yellow mark for engineering.
+ * Periklis DAZY, CV. Cream paper, ink, and the flags of the International Code of Signals.
+ * Each profile has its own accent, dark enough to set text on the paper: the flags' blue for
+ * sailing, violet for music, teal for engineering.
  */
 
 /* ---------------------------------------------------------------- fonts
@@ -85,9 +85,9 @@
   --on-ink: #f3ede2;
   --on-ink-soft: #cfc6b8;
 
-  --signal-red: #d62f2f;
   --signal-blue: #1f4e9c;
-  --signal-yellow: #f5c518;
+  --music-violet: #6b3fa0;
+  --engineering-teal: #0f6b6b;
 
   --font-display: "CV Display", "Arial Narrow", sans-serif;
   --font-text: "CV Text", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -109,12 +109,12 @@
   --accent-mark: var(--signal-blue);
 }
 [data-profile="music"] {
-  --accent: var(--signal-red);
-  --accent-mark: var(--signal-red);
+  --accent: var(--music-violet);
+  --accent-mark: var(--music-violet);
 }
 [data-profile="engineering"] {
-  --accent: var(--ink);
-  --accent-mark: var(--signal-yellow);
+  --accent: var(--engineering-teal);
+  --accent-mark: var(--engineering-teal);
 }
 
 /* ---------------------------------------------------------------- base */
@@ -128,6 +128,13 @@ html {
   scroll-padding-top: calc(var(--nav-h) + 1rem);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+/* Lines run the full width of their column; a paragraph that must wrap leaves no word alone. */
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 
 body {
@@ -254,7 +261,6 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 
 .masthead__details > .i18n__item {
   display: grid;
-  gap: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
 /* One line on a computer screen in every language; balanced lines where it has to wrap. */
@@ -266,8 +272,19 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   text-wrap: balance;
 }
 
+/* The approach reads with the tagline; the contact strip stands apart from both. */
+.masthead__approach {
+  margin: 0.6rem 0 0;
+  color: var(--ink-soft);
+}
+
+.masthead__approach strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .masthead__contact {
-  margin: 0;
+  margin: clamp(1.25rem, 2.5vw, 1.75rem) 0 0;
   font-size: 0.9375rem;
 }
 
@@ -425,10 +442,8 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 }
 
 /* ---------------------------------------------------------------- profile */
+/* Every profile fills the screen under the bar, so that the bar stays docked whichever is open. */
 .profile {
-  display: flex;
-  flex-direction: column;
-  /* Every profile fills the screen under the bar, so that the bar stays docked whichever is open. */
   min-height: calc(100vh - var(--nav-h));
 }
 
@@ -437,7 +452,6 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 }
 
 .profile__content {
-  flex: 1 0 auto;
   padding-block: clamp(1.75rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
 }
 
@@ -532,7 +546,6 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 }
 
 .profile__standfirst {
-  max-width: 70ch;
   margin: 0 0 1rem;
   color: var(--ink-soft);
   font-size: var(--step-standfirst);
@@ -540,7 +553,6 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 }
 
 .profile__seeking {
-  max-width: 80ch;
   margin: 0;
 }
 
@@ -609,7 +621,6 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 }
 
 .block__text {
-  max-width: 80ch;
   margin: 0;
 }
 
@@ -750,6 +761,14 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 .links__detail {
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+.links__detail a {
+  text-decoration-color: var(--accent-mark);
+}
+
+.links__detail a:hover {
+  color: var(--accent);
 }
 
 /*
@@ -1108,63 +1127,6 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   }
 }
 
-/* ---------------------------------------------------------------- ashore, at the foot of every profile */
-.ashore {
-  background: var(--ink);
-  color: var(--on-ink);
-}
-
-.ashore__inner {
-  display: grid;
-  gap: 2rem 4rem;
-  padding-block: clamp(2.25rem, 5vw, 3.25rem);
-}
-
-@media (min-width: 48rem) {
-  .ashore__inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.ashore__title {
-  margin: 0 0 0.6rem;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 400;
-  line-height: 1.1;
-}
-
-.ashore__text {
-  max-width: 80ch;
-  margin: 0;
-  color: var(--on-ink-soft);
-}
-
-.links--ashore {
-  margin-top: 1rem;
-  border-top: 1px solid rgb(243 237 226 / 0.35);
-}
-
-.links--ashore .links__item {
-  border-bottom-color: rgb(243 237 226 / 0.2);
-}
-
-.links--ashore .links__link {
-  text-decoration-color: var(--signal-yellow);
-}
-
-.links--ashore .links__link:hover {
-  color: var(--signal-yellow);
-}
-
-.links--ashore .links__detail {
-  color: var(--on-ink-soft);
-}
-
-.ashore :focus-visible {
-  outline-color: var(--signal-yellow);
-}
-
 /* ---------------------------------------------------------------- print: the open profile, on A4 */
 @media print {
   @page {
@@ -1214,8 +1176,12 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
     display: none;
   }
 
-  .masthead__details > .i18n__item {
-    gap: 3mm;
+  .masthead__approach {
+    margin-top: 1mm;
+  }
+
+  .masthead__contact {
+    margin-top: 3mm;
   }
 
   .masthead__contact {
@@ -1240,7 +1206,7 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   }
 
   .profile__content {
-    padding-block: 2mm 6mm;
+    padding-block: 2mm 0;
   }
 
   .hoist__flag {
@@ -1269,7 +1235,7 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   }
 
   .log__row {
-    padding-block: 2.2mm 2.4mm;
+    padding-block: 1.9mm 2.1mm;
   }
 
   .list > li,
@@ -1328,29 +1294,5 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 
   a {
     text-decoration: none;
-  }
-
-  .ashore {
-    background: none;
-    color: var(--ink);
-    border-top: 2px solid var(--ink);
-    break-inside: avoid;
-  }
-
-  .ashore__inner {
-    padding-block: 4mm 0;
-  }
-
-  .ashore__text,
-  .links--ashore .links__detail {
-    color: var(--ink-soft);
-  }
-
-  .links--ashore {
-    border-top-color: var(--rule);
-  }
-
-  .links--ashore .links__item {
-    border-bottom-color: var(--rule);
   }
 }

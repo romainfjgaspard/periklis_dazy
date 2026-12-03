@@ -41,5 +41,5 @@ Smallest: 375 × 740 (phone). Largest: 1920 × 1080. Also 1366 × 768, the small
 
 - No console error or warning on load in any of the five languages: `app.js` warns about every
   missing translation and every review language that `ui.sourceLanguages` does not name.
-- Print preview (A4) of each profile in each language: sailing and engineering fit on two pages,
-  music on three.
+- Print preview (A4) of each profile in each language: every profile fits on two pages, without a
+  blank last page.

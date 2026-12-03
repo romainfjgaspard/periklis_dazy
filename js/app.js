@@ -105,7 +105,8 @@
 
   function contactValue(value, code, toHref) {
     if (!value) return h("span", { className: "missing" }, `[${t(data.ui.notProvided, code)}]`);
-    return toHref ? h("a", { href: toHref(value) }, value) : value;
+    const text = t(value, code);
+    return toHref ? h("a", { href: toHref(text) }, text) : text;
   }
 
   function renderMastheadDetails(code) {
@@ -123,6 +124,7 @@
     ];
     return [
       h("p", { className: "masthead__tagline" }, t(person.tagline, code)),
+      h("p", { className: "masthead__approach" }, h("strong", null, `${t(person.approach.title, code)}${t(ui.colon, code)}`), t(person.approach.text, code)),
       h("dl", { className: "masthead__contact" }, rows.map(([label, value]) => h("div", { className: "contact__row" }, h("dt", null, t(label, code)), h("dd", null, value)))),
     ];
   }
@@ -249,13 +251,23 @@
     );
   }
 
+  /**
+   * One row per page, or per work found on several platforms: the label opens the first one, and
+   * the platforms are listed after it, each a link.
+   */
   function renderLinks(items, className = "links") {
     return h(
       "ul",
       { className },
-      items.map((item) =>
-        h("li", { className: "links__item" }, h("a", { className: "links__link", href: t(item.href) }, t(item.label)), item.detail ? h("span", { className: "links__detail" }, t(item.detail)) : null)
-      )
+      items.map((item) => {
+        const label = h("a", { className: "links__link", href: t(item.links ? item.links[0].href : item.href) }, t(item.label));
+        const detail = item.links
+          ? h("span", { className: "links__detail" }, item.links.map((link, index) => [index > 0 ? ", " : "", h("a", { href: t(link.href) }, t(link.name))]))
+          : item.detail
+            ? h("span", { className: "links__detail" }, t(item.detail))
+            : null;
+        return h("li", { className: "links__item" }, label, detail);
+      })
     );
   }
 
@@ -465,26 +477,6 @@
     return h("section", { className: `block block--${block.type}` }, h("h3", { className: "block__title" }, t(block.title)), render(block));
   }
 
-  function renderAshore(groups) {
-    return h(
-      "div",
-      { className: "ashore" },
-      h(
-        "div",
-        { className: "wrap ashore__inner" },
-        groups.map((group) =>
-          h(
-            "section",
-            { className: "ashore__group" },
-            h("h3", { className: "ashore__title" }, t(group.title)),
-            h("p", { className: "ashore__text" }, t(group.text)),
-            group.links ? renderLinks(group.links, "links links--ashore") : null
-          )
-        )
-      )
-    );
-  }
-
   function renderProfile(profile) {
     const headlineId = `headline-${profile.id}`;
     return h(
@@ -509,8 +501,7 @@
           )
         ),
         profile.wide?.length ? h("div", { className: "profile__wide" }, profile.wide.map(renderBlock)) : null
-      ),
-      renderAshore(data.ashore)
+      )
     );
   }
 
