@@ -1134,6 +1134,38 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   stroke-width: 2.5px;
 }
 
+/* A passage leaves an open dot and arrives on a filled one; its arrowheads are cut out of the lines
+ * they cross by a rim of sea. The legend draws them with the same classes, in ink. */
+.logbook-map__departure {
+  fill: var(--map-sea);
+  fill-opacity: 1;
+  stroke-width: 2px;
+}
+
+.logbook-map__arrival {
+  fill: var(--mark, var(--ink-soft));
+  fill-opacity: 1;
+  stroke-width: 1px;
+}
+
+.logbook-map__arrow {
+  fill: var(--mark, var(--ink-soft));
+  fill-opacity: 1;
+  stroke: var(--map-sea);
+  stroke-opacity: 1;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.logbook-map__departure.is-active {
+  stroke-width: 3px;
+}
+
+.logbook-map__arrival.is-active {
+  stroke-width: 2.5px;
+}
+
 .logbook-map__frame .leaflet-tooltip.logbook-map__tooltip {
   width: max-content;
   max-width: 18rem;
@@ -1286,12 +1318,37 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   stroke-width: 1.5;
 }
 
-.logbook-map__line-key {
+/* A passage in the legend: its departure, a line with an arrowhead, its arrival, and the two ends
+ * named under them. The line stretches to the width of the names. */
+.logbook-map__route-key {
+  display: inline-grid;
   flex: none;
-  width: 1.75rem;
+  grid-template-columns: auto minmax(3rem, 1fr) auto;
+  align-items: center;
+  row-gap: 0.15rem;
+}
+
+.logbook-map__route-key svg {
+  display: block;
+  overflow: visible;
+}
+
+.logbook-map__route-way {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   height: 2px;
-  border-radius: 1px;
   background: var(--ink-soft);
+}
+
+.logbook-map__route-ends {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .logbook-map__note {

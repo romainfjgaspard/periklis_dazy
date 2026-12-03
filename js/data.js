@@ -592,6 +592,8 @@ window.CV_DATA = {
               es: "Travesía de un puerto a otro",
               de: "Überfahrt von Hafen zu Hafen",
             },
+            departure: { en: "departure", fr: "départ", el: "αναχώρηση", es: "salida", de: "Abfahrt" },
+            arrival: { en: "arrival", fr: "arrivée", el: "άφιξη", es: "llegada", de: "Ankunft" },
             routes: {
               en: "Passages follow the shortest way by sea between the logged ports, and the Atlantic crossing the trade wind route.",
               fr: "Les traversées suivent le plus court chemin par mer entre les ports notés, et la transatlantique la route des alizés.",

@@ -501,6 +501,36 @@
     );
   }
 
+  /** An SVG of `size` pixels ([width, height]) centred on 0, holding one shape. */
+  function svgSymbol([width, height], name, attributes) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", `${-width / 2} ${-height / 2} ${width} ${height}`);
+    svg.setAttribute("width", width);
+    svg.setAttribute("height", height);
+    const shape = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (const [key, value] of Object.entries(attributes)) shape.setAttribute(key, value);
+    svg.append(shape);
+    return svg;
+  }
+
+  /** A passage as the map draws it, open dot, arrowhead and filled dot, its ends named under it. */
+  function logbookRouteKey(block) {
+    const { departureRadius, arrivalRadius, arrow } = window.LogbookMap.symbols;
+    // Each end's box holds its circle and stroke, so that the line runs up to the circle.
+    const departure = Math.ceil(departureRadius * 2 + 2);
+    const arrival = Math.ceil(arrivalRadius * 2 + 1);
+    const length = Math.max(...arrow.map(([x]) => Math.abs(x))) * 2;
+    const width = Math.max(...arrow.map(([, y]) => Math.abs(y))) * 2;
+    return h(
+      "span",
+      { className: "logbook-map__route-key", "aria-hidden": "true" },
+      svgSymbol([departure, departure], "circle", { r: departureRadius, class: "logbook-map__mark logbook-map__departure" }),
+      h("span", { className: "logbook-map__route-way" }, svgSymbol([length, width], "polygon", { points: arrow.join(" "), class: "logbook-map__arrow" })),
+      svgSymbol([arrival, arrival], "circle", { r: arrivalRadius, class: "logbook-map__mark logbook-map__arrival" }),
+      h("span", { className: "logbook-map__route-ends" }, h("span", null, t(block.map.departure)), h("span", null, t(block.map.arrival)))
+    );
+  }
+
   function renderLogbookMap(block, passages) {
     const map = logbookMapInstance(block);
     if (!map) return null;
@@ -518,7 +548,7 @@
         h(
           "li",
           { className: "logbook-map__shape logbook-map__shape--passage" },
-          h("span", { className: "logbook-map__line-key", "aria-hidden": "true" }),
+          logbookRouteKey(block),
           h("span", null, t(block.map.passage))
         )
       )
