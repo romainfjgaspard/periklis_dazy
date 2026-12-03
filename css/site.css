@@ -295,11 +295,13 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   color: var(--ink-soft);
 }
 
-/* From laptop width, the contact details run in one row under the tagline, label above value. */
+/* From laptop width, the contact details run in one row under the tagline, label above value, each
+ * as wide as its content and spread over the full width: e-mail flush left, languages flush right. */
 @media (min-width: 60rem) {
   .masthead__contact {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
     gap: 0 1.5rem;
     border-top: 1px solid var(--rule);
   }
@@ -1169,7 +1171,8 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 
   .masthead__contact {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
     gap: 0 4mm;
     border-top: 1px solid var(--rule);
   }
