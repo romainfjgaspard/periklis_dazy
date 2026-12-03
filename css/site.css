@@ -1,7 +1,6 @@
 /*
  * Periklis DAZY, CV. Cream paper, ink, and the flags of the International Code of Signals.
- * Each profile has its own accent, dark enough to set text on the paper: the flags' blue for
- * sailing, violet for music, teal for engineering.
+ * Every profile takes the flags' blue as its accent, dark enough to set text on the paper.
  */
 
 /* ---------------------------------------------------------------- fonts
@@ -86,8 +85,6 @@
   --on-ink-soft: #cfc6b8;
 
   --signal-blue: #1f4e9c;
-  --music-violet: #6b3fa0;
-  --engineering-teal: #0f6b6b;
 
   --font-display: "CV Display", "Arial Narrow", sans-serif;
   --font-text: "CV Text", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -101,20 +98,6 @@
   --nav-h: 3.5rem;
 
   --accent: var(--signal-blue);
-  --accent-mark: var(--signal-blue);
-}
-
-[data-profile="sailing"] {
-  --accent: var(--signal-blue);
-  --accent-mark: var(--signal-blue);
-}
-[data-profile="music"] {
-  --accent: var(--music-violet);
-  --accent-mark: var(--music-violet);
-}
-[data-profile="engineering"] {
-  --accent: var(--engineering-teal);
-  --accent-mark: var(--engineering-teal);
 }
 
 /* ---------------------------------------------------------------- base */
@@ -637,7 +620,7 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 .note {
   margin: 0;
   padding: 0.2rem 0 0.2rem 1rem;
-  border-left: 5px solid var(--accent-mark);
+  border-left: 5px solid var(--accent);
 }
 
 .log,
@@ -706,7 +689,7 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 }
 
 .log__points li::marker {
-  color: var(--accent-mark);
+  color: var(--accent);
 }
 
 .log__duration {
@@ -750,7 +733,7 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 
 .links__link {
   font-weight: 500;
-  text-decoration-color: var(--accent-mark);
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
 }
 
@@ -764,7 +747,7 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 }
 
 .links__detail a {
-  text-decoration-color: var(--accent-mark);
+  text-decoration-color: var(--accent);
 }
 
 .links__detail a:hover {
@@ -795,7 +778,7 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   height: 100%;
   margin: 0;
   padding: 1.1rem 1.25rem 1.2rem;
-  border-left: 5px solid var(--accent-mark);
+  border-left: 5px solid var(--accent);
   background: var(--paper-deep);
 }
 
@@ -837,7 +820,7 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
 }
 
 .review__source a {
-  text-decoration-color: var(--accent-mark);
+  text-decoration-color: var(--accent);
 }
 
 .review__source a:hover {
@@ -996,7 +979,7 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   width: 0;
   height: 0;
   border-block: 0.38rem solid transparent;
-  border-left: 0.55rem solid var(--accent-mark);
+  border-left: 0.55rem solid var(--accent);
 }
 
 .logbook__earlier[open] > .logbook__toggle::before {
