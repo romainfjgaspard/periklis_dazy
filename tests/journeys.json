@@ -1,0 +1,75 @@
+{
+  "url": "http://127.0.0.1:8765/index.html",
+  "viewports": [[375, 740], [1366, 768], [1920, 1080]],
+  "anchors": ["#profile-nav"],
+  "journeys": [
+    {
+      "name": "tabs-from-the-top",
+      "start": "?lang=en#sailing",
+      "steps": [
+        { "click": "#profile-nav a[data-profile=music]", "target": "stay" },
+        { "click": "#profile-nav a[data-profile=engineering]", "target": "stay" },
+        { "click": "#profile-nav a[data-profile=sailing]", "target": "stay" }
+      ]
+    },
+    {
+      "name": "tabs-from-a-scrolled-page",
+      "start": "?lang=en#sailing",
+      "steps": [
+        { "name": "user scrolls to 2400", "scrollTo": 2400, "anchors": "any" },
+        { "name": "music from deep in sailing", "click": "#profile-nav a[data-profile=music]", "target": "stay", "scroll": "any" },
+        { "name": "user scrolls to 1500", "scrollTo": 1500, "anchors": "any" },
+        { "name": "engineering from deep in music", "click": "#profile-nav a[data-profile=engineering]", "target": "stay", "scroll": "any" },
+        { "back": true },
+        { "back": true }
+      ]
+    },
+    {
+      "name": "current-tab-from-a-scrolled-page",
+      "start": "?lang=fr#music",
+      "steps": [
+        { "name": "user scrolls to 1800", "scrollTo": 1800, "anchors": "any" },
+        { "name": "music again, back to its start", "click": "#profile-nav a[data-profile=music]", "target": "stay", "scroll": "any" }
+      ]
+    },
+    {
+      "name": "back-and-forward",
+      "start": "?lang=en#sailing",
+      "steps": [
+        { "click": "#profile-nav a[data-profile=music]", "target": "stay" },
+        { "name": "user scrolls to 900", "scrollTo": 900, "anchors": "any" },
+        { "click": "#profile-nav a[data-profile=engineering]", "target": "stay", "scroll": "any" },
+        { "back": true },
+        { "name": "back to sailing, at the top", "back": true, "anchors": "any" }
+      ]
+    },
+    {
+      "name": "direct-link-in-german",
+      "start": "?lang=de#engineering",
+      "steps": [
+        { "click": "#profile-nav a[data-profile=sailing]", "target": "stay" },
+        { "back": true }
+      ]
+    },
+    {
+      "name": "every-language",
+      "start": "?lang=en#sailing",
+      "steps": [
+        { "click": ".language-switch__button[data-language=fr]", "target": "stay" },
+        { "click": ".language-switch__button[data-language=el]", "target": "stay" },
+        { "click": ".language-switch__button[data-language=es]", "target": "stay" },
+        { "click": ".language-switch__button[data-language=de]", "target": "stay" },
+        { "click": "#profile-nav a[data-profile=music]", "target": "stay" },
+        { "click": ".language-switch__button[data-language=en]", "target": "stay" }
+      ]
+    },
+    {
+      "name": "logbook-earlier-years",
+      "start": "?lang=fr#sailing",
+      "steps": [
+        { "name": "open the earlier years", "click": "#profile-sailing .logbook__earlier > summary", "target": "stay", "grows": true },
+        { "name": "fold them again", "click": "#profile-sailing .logbook__earlier > summary", "target": "stay", "grows": true }
+      ]
+    }
+  ]
+}

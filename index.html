@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Periklis DAZY</title>
+  <meta name="description" content="Periklis DAZY: multilingual skipper, RYA Cruising Instructor and Yachtmaster Ocean. Also a brass musician and composer, and an engineer from École Centrale de Lyon.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/logbook.js" defer></script>
+  <script src="js/flags.js" defer></script>
+  <script src="js/country-flags.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <div class="masthead__bar">
+        <div class="language-switch" role="group" data-slot="languages"></div>
+      </div>
+      <h1 class="masthead__name" data-slot="name"></h1>
+      <div data-slot="details"></div>
+    </div>
+  </header>
+
+  <nav class="profile-nav" id="profile-nav">
+    <div class="wrap profile-nav__inner">
+      <ul class="profile-nav__list" data-slot="nav"></ul>
+      <button type="button" class="print-button" data-action="print">
+        <span class="print-button__short" aria-hidden="true"></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="profiles" data-slot="profiles"></main>
+
+  <noscript>
+    <p class="wrap noscript">This CV is drawn by JavaScript. Turn JavaScript on to read it.</p>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,1356 @@
+/*
+ * Periklis DAZY, CV. Cream paper, ink, and the colours of the International Code of Signals.
+ * Each profile takes its accent from those flags: blue for sailing, red for music, ink with a
+ * yellow mark for engineering.
+ */
+
+/* ---------------------------------------------------------------- fonts
+ * Self-hosted, under the SIL Open Font License (fonts/LICENSE-*.txt). Each family is composed by
+ * unicode range: Anton and DM Sans draw Latin, and their Greek-capable companions, Fira Sans
+ * Extra Condensed and Commissioner, draw Greek in the same place.
+ */
+@font-face {
+  font-family: "CV Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/anton-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "CV Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/anton-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "CV Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/fira-sans-extra-condensed-greek-800-normal.woff2") format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: "CV Text";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "CV Text";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/dm-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "CV Text";
+  font-style: italic;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/dm-sans-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "CV Text";
+  font-style: italic;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/dm-sans-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "CV Text";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/commissioner-greek-wght-normal.woff2") format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+/* ---------------------------------------------------------------- tokens */
+:root {
+  --paper: #f3ede2;
+  --paper-deep: #e9e0d0;
+  --ink: #141414;
+  --ink-soft: #3d3933;
+  --muted: #5f584e;
+  --rule: #d3c8b5;
+  --on-ink: #f3ede2;
+  --on-ink-soft: #cfc6b8;
+
+  --signal-red: #d62f2f;
+  --signal-blue: #1f4e9c;
+  --signal-yellow: #f5c518;
+
+  --font-display: "CV Display", "Arial Narrow", sans-serif;
+  --font-text: "CV Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --step-name: clamp(2.75rem, 1rem + 6.5vw, 6.5rem);
+  --step-headline: clamp(2.25rem, 1.55rem + 2.6vw, 3.75rem);
+  --step-standfirst: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+
+  --wrap: 72rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --nav-h: 3.5rem;
+
+  --accent: var(--signal-blue);
+  --accent-mark: var(--signal-blue);
+}
+
+[data-profile="sailing"] {
+  --accent: var(--signal-blue);
+  --accent-mark: var(--signal-blue);
+}
+[data-profile="music"] {
+  --accent: var(--signal-red);
+  --accent-mark: var(--signal-red);
+}
+[data-profile="engineering"] {
+  --accent: var(--ink);
+  --accent-mark: var(--signal-yellow);
+}
+
+/* ---------------------------------------------------------------- base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal-blue);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* One copy per language, stacked in the same cell; the current language's copy shows. */
+.i18n {
+  display: inline-grid;
+}
+div.i18n {
+  display: grid;
+}
+.i18n > .i18n__item {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+html[data-lang="en"] .i18n > [data-lang="en"],
+html[data-lang="fr"] .i18n > [data-lang="fr"],
+html[data-lang="el"] .i18n > [data-lang="el"],
+html[data-lang="es"] .i18n > [data-lang="es"],
+html[data-lang="de"] .i18n > [data-lang="de"] {
+  visibility: visible;
+}
+
+.missing {
+  color: var(--muted);
+  font-style: italic;
+  border-bottom: 1px dashed currentColor;
+}
+
+.noscript {
+  padding-block: 3rem;
+}
+
+/* ---------------------------------------------------------------- masthead */
+.masthead__inner {
+  padding-block: 0.75rem clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.masthead__bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.language-switch {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.language-switch__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.45rem;
+  border: 1.5px solid transparent;
+  border-radius: 3px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.language-switch__flag {
+  display: block;
+  width: 1.5rem;
+  height: auto;
+  filter: saturate(0.3);
+  opacity: 0.7;
+}
+
+.language-switch__button:hover {
+  color: var(--ink);
+}
+
+.language-switch__button:hover .language-switch__flag,
+.language-switch__button[aria-pressed="true"] .language-switch__flag {
+  filter: none;
+  opacity: 1;
+}
+
+.language-switch__button[aria-pressed="true"] {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.masthead__name {
+  margin: 0 0 clamp(1rem, 2.5vw, 1.75rem);
+  font-family: var(--font-display);
+  font-size: var(--step-name);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+.masthead__details > .i18n__item {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+/* One line on a computer screen in every language; balanced lines where it has to wrap. */
+.masthead__tagline {
+  margin: 0;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  font-style: italic;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.masthead__contact {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.contact__row {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: 0 0.75rem;
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.contact__row dt {
+  color: var(--muted);
+}
+
+.contact__row dd {
+  margin: 0;
+}
+
+.contact__language {
+  display: block;
+}
+
+.contact__level {
+  color: var(--ink-soft);
+}
+
+/* From laptop width, the contact details run in one row under the tagline, label above value. */
+@media (min-width: 60rem) {
+  .masthead__contact {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
+    gap: 0 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .contact__row {
+    display: block;
+    padding: 0.6rem 0 0;
+    border-top: 0;
+  }
+
+  .contact__row dt {
+    margin-bottom: 0.15rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ---------------------------------------------------------------- profile navigation */
+.profile-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-block: 2px solid var(--ink);
+}
+
+.profile-nav__inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: var(--nav-h);
+}
+
+.profile-nav__list {
+  display: flex;
+  gap: clamp(0.85rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.profile-nav__link:hover,
+.profile-nav__link[aria-current="page"] {
+  color: var(--ink);
+}
+
+.profile-nav__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 5px;
+  background: var(--accent);
+}
+
+.profile-nav__flags {
+  flex: none;
+}
+
+.profile-nav__flag {
+  display: block;
+  width: 1.375rem;
+  height: auto;
+}
+
+.print-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  align-self: center;
+  padding: 0.4rem 0.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.print-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.print-button .print-button__short {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .print-button .print-button__long {
+    display: none;
+  }
+  .print-button .print-button__short {
+    display: inline;
+  }
+  .profile-nav__link {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .profile-nav__flags,
+  .language-switch__code {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- profile */
+.profile {
+  display: flex;
+  flex-direction: column;
+  /* Every profile fills the screen under the bar, so that the bar stays docked whichever is open. */
+  min-height: calc(100vh - var(--nav-h));
+}
+
+.profile[hidden] {
+  display: none;
+}
+
+.profile__content {
+  flex: 1 0 auto;
+  padding-block: clamp(1.75rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+}
+
+/* The hoist: the profile's word in signal flags, hung from a halyard. */
+.hoist {
+  position: relative;
+  display: flex;
+  gap: clamp(0.25rem, 0.8vw, 0.55rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  padding-top: 0.75rem;
+}
+
+.hoist::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--ink);
+}
+
+.hoist__item {
+  position: relative;
+  display: flex;
+  flex: 0 1 clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.hoist__item::before,
+.hoist__item::after {
+  content: "";
+  position: absolute;
+  top: -0.75rem;
+  width: 1.5px;
+  height: 0.75rem;
+  background: var(--ink);
+}
+
+.hoist__item::before {
+  left: 12%;
+}
+
+.hoist__item::after {
+  right: 12%;
+}
+
+.hoist__flag {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 0;
+}
+
+.hoist__letter {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hoist__flag {
+    animation: hoist-unfurl 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+}
+
+@keyframes hoist-unfurl {
+  from {
+    opacity: 0;
+    transform: scaleY(0.08) rotate(-4deg);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.profile__headline {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--step-headline);
+  font-weight: 400;
+  line-height: 1.02;
+}
+
+.profile__standfirst {
+  max-width: 70ch;
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: var(--step-standfirst);
+  line-height: 1.4;
+}
+
+.profile__seeking {
+  max-width: 80ch;
+  margin: 0;
+}
+
+.profile__seeking strong {
+  font-weight: 700;
+}
+
+/* Key figures, ruled like a log entry. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  margin: clamp(1.75rem, 4vw, 2.75rem) 0 clamp(2.25rem, 5vw, 3.5rem);
+  padding: 0;
+  border-top: 2px solid var(--ink);
+  list-style: none;
+}
+
+.figure {
+  padding: 0.9rem 1.25rem 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.figure__value {
+  display: block;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+  line-height: 1;
+}
+
+.figure__label {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.profile__body {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+@media (min-width: 60rem) {
+  .profile__body {
+    grid-template-columns: minmax(0, 1.75fr) minmax(16rem, 1fr);
+    align-items: start;
+  }
+}
+
+.profile__wide {
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+/* ---------------------------------------------------------------- blocks */
+.block + .block {
+  margin-top: clamp(2.25rem, 4vw, 3rem);
+}
+
+.block__title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.block__text {
+  max-width: 80ch;
+  margin: 0;
+}
+
+.block__text--after {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.block__text--intro {
+  margin-bottom: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.note {
+  margin: 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 5px solid var(--accent-mark);
+}
+
+.log,
+.list,
+.links {
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+  list-style: none;
+}
+
+.log__row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  gap: 0.2rem 1.25rem;
+  padding: 0.95rem 0 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.log--no-duration .log__row {
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+}
+
+.log--undated .log__row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.log--undated.log--no-duration .log__row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.log__when {
+  margin: 0;
+  padding-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.log__what > p {
+  margin: 0;
+}
+
+.log__title {
+  font-weight: 650;
+}
+
+.log__where {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.log__detail {
+  margin-top: 0.15rem;
+  color: var(--ink-soft);
+}
+
+.log__points {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--ink-soft);
+}
+
+.log__points li + li {
+  margin-top: 0.25rem;
+}
+
+.log__points li::marker {
+  color: var(--accent-mark);
+}
+
+.log__duration {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .log__row,
+  .log--undated .log__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .log--no-duration .log__row,
+  .log--undated.log--no-duration .log__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .log__when {
+    grid-column: 1 / -1;
+  }
+}
+
+.list > li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.links__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.links__link {
+  font-weight: 500;
+  text-decoration-color: var(--accent-mark);
+  text-decoration-thickness: 2px;
+}
+
+.links__link:hover {
+  color: var(--accent);
+}
+
+.links__detail {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/*
+ * Guest reviews: the quote as written, its source linked to the page that publishes it. Every card
+ * takes the size of the longest one: 1fr rows of a grid without a set height all grow to the
+ * tallest row.
+ */
+.reviews {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .reviews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.review__figure {
+  height: 100%;
+  margin: 0;
+  padding: 1.1rem 1.25rem 1.2rem;
+  border-left: 5px solid var(--accent-mark);
+  background: var(--paper-deep);
+}
+
+.review__quote {
+  margin: 0;
+}
+
+.review__quote p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.review__quote p::before {
+  content: open-quote;
+}
+
+.review__quote p::after {
+  content: close-quote;
+}
+
+.review__quote:lang(en) {
+  quotes: "\201C" "\201D";
+}
+.review__quote:lang(fr) {
+  quotes: "\00AB\00A0" "\00A0\00BB";
+}
+.review__quote:lang(el),
+.review__quote:lang(es) {
+  quotes: "\00AB" "\00BB";
+}
+.review__quote:lang(de) {
+  quotes: "\201E" "\201C";
+}
+
+.review__source {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.review__source a {
+  text-decoration-color: var(--accent-mark);
+}
+
+.review__source a:hover {
+  color: var(--accent);
+}
+
+/*
+ * Logbook: one table for the latest years, and one for the earlier years under a summary. Both
+ * share their column widths, so the folded years line up with the open ones. The days of a passage
+ * show under its date and the crew under the role. Below 75rem, too narrow for the route, every
+ * passage becomes a card whose figures carry their column name, two cards a row from 48rem.
+ */
+.logbook__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.logbook__col--when {
+  width: 8rem;
+}
+.logbook__col--boat {
+  width: 12rem;
+}
+.logbook__col--role {
+  width: 9rem;
+}
+.logbook__col--miles {
+  width: 5.25rem;
+}
+.logbook__col--nightHours {
+  width: 6.5rem;
+}
+.logbook__col--maxGust {
+  width: 6rem;
+}
+.logbook__col--seaState {
+  width: 8rem;
+}
+
+.logbook__table th,
+.logbook__table td {
+  padding: 0.7rem 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.logbook__table th:first-child,
+.logbook__table td:first-child {
+  padding-left: 0;
+}
+
+.logbook__table th:last-child,
+.logbook__table td:last-child {
+  padding-right: 0;
+}
+
+.logbook__table thead th {
+  padding-block: 0 0.55rem;
+  border-bottom: 2px solid var(--ink);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  vertical-align: bottom;
+}
+
+.logbook__table .logbook__number {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.logbook__year th {
+  padding: 1.5rem 0 0.45rem;
+  border-bottom: 1px solid var(--ink);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.logbook__year-total {
+  margin-left: 0.6rem;
+  color: var(--muted);
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.logbook__passage td {
+  border-bottom: 1px solid var(--rule);
+}
+
+.logbook__cell--when {
+  font-variant-numeric: tabular-nums;
+}
+
+.logbook__period,
+.logbook__days,
+.logbook__role,
+.logbook__crew,
+.logbook__boat,
+.logbook__model,
+.logbook__route,
+.logbook__purpose,
+.logbook__rya {
+  display: block;
+}
+
+.logbook__boat {
+  font-weight: 650;
+}
+
+.logbook__days,
+.logbook__crew,
+.logbook__model,
+.logbook__purpose {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.logbook__rya {
+  margin-top: 0.2rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.logbook__earlier {
+  margin-top: 1.25rem;
+}
+
+/* The summary keeps the same words open or closed: only the chevron turns. */
+.logbook__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 0;
+  border-block: 2px solid var(--ink);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.logbook__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.logbook__toggle::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  border-block: 0.38rem solid transparent;
+  border-left: 0.55rem solid var(--accent-mark);
+}
+
+.logbook__earlier[open] > .logbook__toggle::before {
+  transform: rotate(90deg);
+}
+
+.logbook__toggle:hover {
+  color: var(--accent);
+}
+
+.logbook__earlier[open] > .logbook__toggle {
+  border-bottom-color: transparent;
+}
+
+.logbook__earlier tbody:first-of-type .logbook__year th {
+  padding-top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logbook__toggle::before {
+    transition: transform 0.15s ease-out;
+  }
+}
+
+.visually-hidden,
+.logbook__table thead.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 74.99rem) {
+  .logbook__table,
+  .logbook__table tbody,
+  .logbook__table tr,
+  .logbook__table th,
+  .logbook__table td {
+    display: block;
+  }
+
+  .logbook__table colgroup {
+    display: none;
+  }
+
+  .logbook__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .logbook__table th,
+  .logbook__table td,
+  .logbook__table th:first-child,
+  .logbook__table td:first-child,
+  .logbook__table th:last-child,
+  .logbook__table td:last-child,
+  .logbook__table .logbook__number {
+    padding: 0;
+    text-align: left;
+  }
+
+  .logbook__table .logbook__year th {
+    padding: 1.5rem 0 0.45rem;
+  }
+
+  .logbook__earlier tbody:first-of-type .logbook__year th {
+    padding-top: 0.5rem;
+  }
+
+  .logbook__table .logbook__passage {
+    display: grid;
+    align-content: start;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem 1rem;
+    padding: 0.85rem 0 0.95rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .logbook__passage td {
+    border-bottom: 0;
+  }
+
+  .logbook__cell--when {
+    grid-column: 1 / 3;
+  }
+
+  .logbook__table .logbook__cell--role {
+    grid-row: 1;
+    grid-column: 3 / -1;
+    text-align: right;
+  }
+
+  .logbook__cell--boat,
+  .logbook__cell--route {
+    grid-column: 1 / -1;
+  }
+
+  /* Figures go two a row, wide enough for their names on one line in every language. */
+  .logbook__passage td[data-label] {
+    grid-column: span 2;
+  }
+
+  .logbook__passage td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 74.99rem) {
+  .logbook__table tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+
+  .logbook__year {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------------------------------------------------------------- ashore, at the foot of every profile */
+.ashore {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.ashore__inner {
+  display: grid;
+  gap: 2rem 4rem;
+  padding-block: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+@media (min-width: 48rem) {
+  .ashore__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ashore__title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.ashore__text {
+  max-width: 80ch;
+  margin: 0;
+  color: var(--on-ink-soft);
+}
+
+.links--ashore {
+  margin-top: 1rem;
+  border-top: 1px solid rgb(243 237 226 / 0.35);
+}
+
+.links--ashore .links__item {
+  border-bottom-color: rgb(243 237 226 / 0.2);
+}
+
+.links--ashore .links__link {
+  text-decoration-color: var(--signal-yellow);
+}
+
+.links--ashore .links__link:hover {
+  color: var(--signal-yellow);
+}
+
+.links--ashore .links__detail {
+  color: var(--on-ink-soft);
+}
+
+.ashore :focus-visible {
+  outline-color: var(--signal-yellow);
+}
+
+/* ---------------------------------------------------------------- print: the open profile, on A4 */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 13mm;
+  }
+
+  html {
+    font-size: 9.5pt;
+  }
+
+  :root {
+    --step-name: 30pt;
+    --step-headline: 20pt;
+    --step-standfirst: 11.5pt;
+    --gutter: 0;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: #ffffff;
+    line-height: 1.4;
+  }
+
+  /* The logbook stays on the site: the paper CV gives its totals in the figures. */
+  .masthead__bar,
+  .profile-nav,
+  .noscript,
+  .block--logbook {
+    display: none !important;
+  }
+
+  .masthead__inner {
+    padding-block: 0 4mm;
+  }
+
+  /* Paper does not switch language: only the current translation takes space. */
+  html:not([data-lang="en"]) .i18n > [data-lang="en"],
+  html:not([data-lang="fr"]) .i18n > [data-lang="fr"],
+  html:not([data-lang="el"]) .i18n > [data-lang="el"],
+  html:not([data-lang="es"]) .i18n > [data-lang="es"],
+  html:not([data-lang="de"]) .i18n > [data-lang="de"] {
+    display: none;
+  }
+
+  .masthead__details > .i18n__item {
+    gap: 3mm;
+  }
+
+  .masthead__contact {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
+    gap: 0 4mm;
+    border-top: 1px solid var(--rule);
+  }
+
+  .contact__row {
+    display: block;
+    padding: 1.5mm 0 0;
+    border-top: 0;
+  }
+
+  .contact__row dt {
+    font-size: 0.8125rem;
+  }
+
+  .profile {
+    min-height: 0;
+  }
+
+  .profile__content {
+    padding-block: 2mm 6mm;
+  }
+
+  .hoist__flag {
+    animation: none !important;
+  }
+
+  .hoist__item {
+    flex-basis: 8mm;
+  }
+
+  .figures {
+    margin-block: 4mm 6mm;
+  }
+
+  .profile__body {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 8mm;
+  }
+
+  .block + .block {
+    margin-top: 6mm;
+  }
+
+  .block__title {
+    margin-bottom: 2mm;
+  }
+
+  .log__row {
+    padding-block: 2.2mm 2.4mm;
+  }
+
+  .list > li,
+  .links__item {
+    padding-block: 1.2mm;
+  }
+
+  .log__points li + li {
+    margin-top: 0.5mm;
+  }
+
+  .profile__wide {
+    margin-top: 6mm;
+  }
+
+  .reviews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5mm 6mm;
+  }
+
+  .review__figure {
+    background: none;
+    padding: 0 0 0 3mm;
+    border-left-width: 3px;
+  }
+
+  .review__quote p {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .review__source {
+    margin-top: 1.5mm;
+    font-size: 0.8125rem;
+  }
+
+  .log__row,
+  .list > li,
+  .links__item,
+  .review,
+  .figure,
+  .log__what > p,
+  .log__points > li {
+    break-inside: avoid;
+  }
+
+  /* A long row with points may run onto the next page, between two points. */
+  .log__row:has(.log__points) {
+    break-inside: auto;
+  }
+
+  .block__title,
+  .log__what > p:not(:last-child) {
+    break-after: avoid;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .ashore {
+    background: none;
+    color: var(--ink);
+    border-top: 2px solid var(--ink);
+    break-inside: avoid;
+  }
+
+  .ashore__inner {
+    padding-block: 4mm 0;
+  }
+
+  .ashore__text,
+  .links--ashore .links__detail {
+    color: var(--ink-soft);
+  }
+
+  .links--ashore {
+    border-top-color: var(--rule);
+  }
+
+  .links--ashore .links__item {
+    border-bottom-color: var(--rule);
+  }
+}
