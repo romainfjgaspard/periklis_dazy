@@ -22,12 +22,14 @@ export const POINTS = {
   "Bay of Quiberon": [47.5, -3.05],
   "Cancun": [21.19, -86.77],
   "Cherbourg": [49.67, -1.62],
-  "Cienfuegos": [22.0, -80.46],
   "Corfu": [39.62, 19.94],
   "Derry": [55.15, -7.05],
+  "Finikas": [37.395, 24.875],
   "Gibraltar": [36.12, -5.38],
   "Gran Canaria": [28.12, -15.39],
   "Guadeloupe": [16.19, -61.52],
+  // Off the mouth of the bay, past El Morro.
+  "Havana": [23.16, -82.36],
   "Ionian islands": [38.5, 20.72],
   "Lagos": [37.09, -8.66],
   "Lanzarote": [28.95, -13.52],
@@ -56,6 +58,10 @@ export const POINTS = {
   "south of Gran Canaria": [27.6, -15.5],
   "trade winds, off the Cape Verde islands": [20.5, -26.0],
   "trade winds, mid-Atlantic": [17.5, -42.0],
+
+  // The strait between Kea and Kythnos, which the way from the south of Syros to Lavrio takes
+  // rather than rounding the north of Kea.
+  "between Kea and Kythnos": [37.51, 24.39],
 };
 
 // Keyed by the itinerary as the page shows it, in lower case: update-logbook.mjs puts " - " between
@@ -74,15 +80,16 @@ export const ITINERARIES = {
   "circle around syros": { cruise: "Syros" },
   "corfu - corfu": { cruise: "Corfu" },
   "corfu - poros": { passage: ["Corfu", "Poros"] },
-  "cruising french brittany": { cruise: "Bay of Quiberon" },
   "cruising lagos portugal": { cruise: "Lagos" },
   "cruising tenerife": { cruise: "Tenerife" },
-  "cuba - cancun": { passage: ["Cienfuegos", "Cancun"] },
   "derry, n. ireland - cherbourg, france": { passage: ["Derry", "Cherbourg"] },
+  // Out of Syros's south-west coast, through the strait between Kea and Kythnos.
+  "finikas syros - lavrio": { passage: ["Finikas", "between Kea and Kythnos", "Lavrio"] },
   "gran canaria - guadeloupe": { passage: ["Gran Canaria", "south of Gran Canaria", "trade winds, off the Cape Verde islands", "trade winds, mid-Atlantic", "Guadeloupe"] },
-  "guadeloupe - cuba": { passage: ["Guadeloupe", "Santiago de Cuba"] },
+  "guadeloupe - santiago de cuba": { passage: ["Guadeloupe", "Santiago de Cuba"] },
   "kefalonia, lefkas, zante, greece": { cruise: "Ionian islands" },
-  "lagos - sevilla round trip": { cruise: "Lagos" },
+  "la habana cuba - cancun": { passage: ["Havana", "Cancun"] },
+  "lagos portugal - sevilla spain - lagos portugal": { cruise: "Lagos" },
   "lanzarote - gran canaria": { passage: ["Lanzarote", "Gran Canaria"] },
   "lavrio - ag. anna": { passage: ["Lavrio", "Agia Anna"] },
   "lavrio - lavrio": { cruise: "Lavrio" },
@@ -98,8 +105,8 @@ export const ITINERARIES = {
   "souda - palaiochora": { passage: ["Souda", "Palaiochora"] },
   "sporades greece": { cruise: "Sporades" },
   "syros - aigina": { passage: ["Syros", "Aegina"] },
-  // Logged as the straight line between the ports, across Kea; the way by sea rounds the islands.
-  "syros - lavrio": { passage: ["Syros", "Lavrio"], mileageChecked: true },
   "syros naxos amorgos syros": { cruise: "Syros" },
   "syros weekly cruise": { cruise: "Syros" },
+  // A cruise of the islands of South Brittany, out of Vannes and back: its disc lies on their bay.
+  "vannes - belle ile - groix - les glenans - houat - hoedic - le crouesty - vannes": { cruise: "Bay of Quiberon" },
 };

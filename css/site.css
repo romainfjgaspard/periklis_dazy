@@ -1462,6 +1462,77 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   }
 }
 
+/* ---------------------------------------------------------------- off watch, at the foot of every profile */
+.off-watch {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.off-watch__inner {
+  display: grid;
+  gap: 0.6rem clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+.off-watch__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.off-watch__text {
+  margin: 0;
+  color: var(--on-ink-soft);
+}
+
+.links--off-watch {
+  margin-top: 0.4rem;
+  border-top: 1px solid rgb(243 237 226 / 0.35);
+}
+
+.links--off-watch .links__item {
+  border-bottom-color: rgb(243 237 226 / 0.2);
+}
+
+.links--off-watch .links__link {
+  text-decoration-color: var(--on-ink-soft);
+}
+
+.links--off-watch .links__link:hover {
+  text-decoration-color: var(--on-ink);
+}
+
+.links--off-watch .links__detail {
+  color: var(--on-ink-soft);
+}
+
+.off-watch :focus-visible {
+  outline-color: var(--on-ink);
+}
+
+/* Its copy at the end of the aside, for paper only. */
+.block--offWatch {
+  display: none;
+}
+
+/* On the columns of the profile above it: the text under the main column, the links under the aside. */
+@media (min-width: 60rem) {
+  .off-watch__inner {
+    grid-template-columns: minmax(0, 1.75fr) minmax(16rem, 1fr);
+    align-items: start;
+  }
+
+  .off-watch__title {
+    grid-column: 1 / -1;
+  }
+
+  .links--off-watch {
+    margin-top: 0;
+  }
+}
+
 /* ---------------------------------------------------------------- print: the open profile, on A4 */
 @media print {
   @page {
@@ -1626,6 +1697,21 @@ html[data-lang="de"] .i18n > [data-lang="de"] {
   .block__title,
   .log__what > p:not(:last-child) {
     break-after: avoid;
+  }
+
+  /* A full-width band would push the longest profiles onto a third page: on paper the off-watch
+   * text closes the aside instead, which always has room under it. */
+  .off-watch {
+    display: none;
+  }
+
+  .block--offWatch {
+    display: block;
+    break-inside: avoid;
+  }
+
+  .block--offWatch .links {
+    margin-top: 1.5mm;
   }
 
   a {

@@ -12,7 +12,8 @@
  *
  * Block types, for the "main" and "aside" columns of a profile, and for its optional "wide" list,
  * whose blocks run across both columns under them:
- *   log         rows of { when, title, org, place, detail, points, duration }, all optional but title
+ *   log         rows of { when, title, org, href, place, detail, points, duration }, all optional but
+ *               title; href makes the org a link to its page
  *   list        items: texts
  *   text        text: one paragraph
  *   note        text: one paragraph set apart, for what is available on request
@@ -141,6 +142,30 @@ window.CV_DATA = {
         es: "grandes dotes de relación, resolución de problemas, aprendizaje y adaptación rápidos, orientación al cliente.",
         de: "ausgeprägte soziale Kompetenz, Problemlösung, schnelles Lernen und Anpassen, Kundenorientierung.",
       },
+    },
+    // Shown in a band at the foot of every profile.
+    offWatch: {
+      title: { en: "Off watch", fr: "Hors quart", el: "Εκτός βάρδιας", es: "Fuera de guardia", de: "Freiwache" },
+      text: {
+        en: "Running, playing music, swimming, travelling, trekking, the great outdoors, cooking.",
+        fr: "Course à pied, musique, natation, voyages, randonnée, grand air, cuisine.",
+        el: "Τρέξιμο, μουσική, κολύμπι, ταξίδια, πεζοπορία, φύση, μαγειρική.",
+        es: "Correr, música, natación, viajes, senderismo, naturaleza, cocina.",
+        de: "Laufen, Musizieren, Schwimmen, Reisen, Trekking, Natur, Kochen.",
+      },
+      links: [
+        {
+          label: { en: "10 km road race in 42′40″", fr: "10 km sur route en 42′40″", el: "10 χλμ. δρόμου σε 42′40″", es: "10 km en ruta en 42′40″", de: "10 km Straßenlauf in 42:40" },
+          detail: {
+            en: "French Athletics Federation results",
+            fr: "Résultats, Fédération française d’athlétisme",
+            el: "Αποτελέσματα, Γαλλική Ομοσπονδία Στίβου",
+            es: "Resultados, Federación Francesa de Atletismo",
+            de: "Ergebnisse, Französischer Leichtathletikverband",
+          },
+          href: "https://www.athle.fr/athletes/1511999/resultats",
+        },
+      ],
     },
   },
 
@@ -681,11 +706,11 @@ window.CV_DATA = {
       label: { en: "Music", fr: "Musique", el: "Μουσική", es: "Música", de: "Musik" },
       signal: { en: "MUSIC", fr: "MUSIQUE", el: "MUSIC", es: "MUSICA", de: "MUSIK" },
       headline: {
-        en: "Brass musician, composer, scenographer",
-        fr: "Musicien cuivres, compositeur, scénographe",
-        el: "Μουσικός χάλκινων πνευστών, συνθέτης, σκηνογράφος",
-        es: "Músico de metales, compositor, escenógrafo",
-        de: "Blechbläser, Komponist, Bühnenbildner",
+        en: "Brass musician, composer, circus artist",
+        fr: "Musicien cuivres, compositeur, artiste de cirque",
+        el: "Μουσικός χάλκινων πνευστών, συνθέτης, καλλιτέχνης τσίρκου",
+        es: "Músico de metales, compositor, artista de circo",
+        de: "Blechbläser, Komponist, Zirkusartist",
       },
       standfirst: {
         en: "Writing and playing music for unique and original live performances: circus, cabaret, street bands, festivals and studio sessions.",
@@ -723,6 +748,19 @@ window.CV_DATA = {
           type: "log",
           title: { en: "On stage", fr: "Sur scène", el: "Στη σκηνή", es: "En escena", de: "Auf der Bühne" },
           rows: [
+            {
+              when: "2025",
+              title: {
+                en: "Carnival street bands (blocos)",
+                fr: "Fanfares de rue du carnaval (blocos)",
+                el: "Μπάντες δρόμου του καρναβαλιού (blocos)",
+                es: "Comparsas callejeras del carnaval (blocos)",
+                de: "Straßenbands im Karneval (Blocos)",
+              },
+              org: "Boitatá, Céu na Terra, Bigode de Leoncio",
+              place: { en: "Rio de Janeiro, Brazil", fr: "Rio de Janeiro, Brésil", el: "Ρίο ντε Τζανέιρο, Βραζιλία", es: "Río de Janeiro, Brasil", de: "Rio de Janeiro, Brasilien" },
+              duration: { en: "1 month", fr: "1 mois", el: "1 μήνας", es: "1 mes", de: "1 Monat" },
+            },
             {
               when: "2022–2023",
               title: { en: "Summer tour", fr: "Tournée d’été", el: "Καλοκαιρινή περιοδεία", es: "Gira de verano", de: "Sommertournee" },
@@ -773,11 +811,11 @@ window.CV_DATA = {
                 es: "Espectáculo de cabaret itinerante a bordo de veleros",
                 de: "Kabarettshow, unterwegs auf Segelbooten",
               },
-              duration: { en: "3-month tours", fr: "tournées de 3 mois", el: "περιοδείες 3 μηνών", es: "giras de 3 meses", de: "3-monatige Tourneen" },
+              duration: { en: "3-month tours", fr: "tournées de 3 mois", el: "περιοδείες 3 μηνών", es: "giras de 3 meses", de: "3-Monats-Touren" },
             },
             {
               when: "2019, 2021, 2022",
-              title: { en: "Scenographer and musician", fr: "Scénographe et musicien", el: "Σκηνογράφος και μουσικός", es: "Escenógrafo y músico", de: "Bühnenbildner und Musiker" },
+              title: { en: "Musician and acrobat", fr: "Musicien et acrobate", el: "Μουσικός και ακροβάτης", es: "Músico y acróbata", de: "Musiker und Akrobat" },
               org: "Circus I Love You",
               detail: {
                 en: "Contemporary circus without animals, touring Europe",
@@ -786,7 +824,7 @@ window.CV_DATA = {
                 es: "Circo contemporáneo sin animales, de gira por Europa",
                 de: "Zeitgenössischer Zirkus ohne Tiere, auf Tournee durch Europa",
               },
-              duration: { en: "5-month tours", fr: "tournées de 5 mois", el: "περιοδείες 5 μηνών", es: "giras de 5 meses", de: "5-monatige Tourneen" },
+              duration: { en: "5-month tours", fr: "tournées de 5 mois", el: "περιοδείες 5 μηνών", es: "giras de 5 meses", de: "5-Monats-Touren" },
             },
             {
               when: "2021",
@@ -798,7 +836,9 @@ window.CV_DATA = {
                 de: "Fahrradtournee mit einer Forró-Straßenband",
               },
               org: "RandoVeloForro",
+              href: "https://www.instagram.com/madame.forro/reel/Cj31PWqI4LV/",
               place: { en: "France", fr: "France", el: "Γαλλία", es: "Francia", de: "Frankreich" },
+              duration: { en: "1 month", fr: "1 mois", el: "1 μήνας", es: "1 mes", de: "1 Monat" },
             },
             {
               when: "2018",
@@ -811,6 +851,7 @@ window.CV_DATA = {
                 es: "Navegando de Irlanda a Francia",
                 de: "Auf dem Segeltörn von Irland nach Frankreich",
               },
+              duration: { en: "3 weeks", fr: "3 semaines", el: "3 εβδομάδες", es: "3 semanas", de: "3 Wochen" },
             },
           ],
         },
@@ -828,6 +869,7 @@ window.CV_DATA = {
                 de: "Einstündige Musik für „I Love You Two“",
               },
               org: "Circus I Love You",
+              href: { en: "https://circusiloveyou.com/en/", fr: "https://circusiloveyou.com/fr/", el: "https://circusiloveyou.com/en/", es: "https://circusiloveyou.com/en/", de: "https://circusiloveyou.com/en/" },
               detail: {
                 en: "Composed, arranged, taught and performed, for a six-piece combo",
                 fr: "Composée, arrangée, transmise et jouée, pour un combo de six musiciens",
@@ -846,6 +888,7 @@ window.CV_DATA = {
                 de: "Einstündige Musik für „Jump Cut“",
               },
               org: "Double Take Cinematic Circus",
+              href: "https://fr.doubletakecinematiccircus.com/jumpcut",
               detail: {
                 en: "Composed, arranged and recorded; original music credited with Vizi",
                 fr: "Composée, arrangée et enregistrée\u00a0; musique originale cosignée avec Vizi",
@@ -943,6 +986,20 @@ window.CV_DATA = {
           title: { en: "Training", fr: "Formation", el: "Μουσική εκπαίδευση", es: "Formación", de: "Ausbildung" },
           items: [
             {
+              en: "Forró masterclass with Kiko Horta, Durval Pereira, Carol Panesi, Aquiles Moraes, Laura Laguber and Guto Wirtti, Rio de Janeiro, 2025 (2 weeks)",
+              fr: "Masterclass de forró avec Kiko Horta, Durval Pereira, Carol Panesi, Aquiles Moraes, Laura Laguber et Guto Wirtti, Rio de Janeiro, 2025 (2 semaines)",
+              el: "Masterclass forró με τους Kiko Horta, Durval Pereira, Carol Panesi, Aquiles Moraes, Laura Laguber και Guto Wirtti, Ρίο ντε Τζανέιρο, 2025 (2 εβδομάδες)",
+              es: "Clase magistral de forró con Kiko Horta, Durval Pereira, Carol Panesi, Aquiles Moraes, Laura Laguber y Guto Wirtti, Río de Janeiro, 2025 (2 semanas)",
+              de: "Forró-Meisterkurs bei Kiko Horta, Durval Pereira, Carol Panesi, Aquiles Moraes, Laura Laguber und Guto Wirtti, Rio de Janeiro, 2025 (2 Wochen)",
+            },
+            {
+              en: "Georgian polyphonic singing with Frank Kane, Montpellier, 2024 (1 week)",
+              fr: "Polyphonies géorgiennes avec Frank Kane, Montpellier, 2024 (1 semaine)",
+              el: "Γεωργιανή πολυφωνία με τον Frank Kane, Μονπελιέ, 2024 (1 εβδομάδα)",
+              es: "Polifonía georgiana con Frank Kane, Montpellier, 2024 (1 semana)",
+              de: "Georgische Polyphonie bei Frank Kane, Montpellier, 2024 (1 Woche)",
+            },
+            {
               en: "Brass, self-taught, since 2003",
               fr: "Cuivres en autodidacte, depuis 2003",
               el: "Χάλκινα πνευστά, αυτοδίδακτος, από το 2003",
@@ -984,11 +1041,6 @@ window.CV_DATA = {
             { label: "Mehdi Tayr, “Artiste Fenane”", detail: "YouTube", href: "https://www.youtube.com/watch?v=WPfCQyYbcBQ" },
             { label: "Midnight Ragoo, “Steeplechase Rag”", detail: "YouTube", href: "https://www.youtube.com/watch?v=ljXBZUVJnsM" },
             {
-              label: "Circus I Love You",
-              detail: { en: "Website", fr: "Site web", el: "Ιστότοπος", es: "Sitio web", de: "Website" },
-              href: { en: "https://circusiloveyou.com/en/", fr: "https://circusiloveyou.com/fr/", el: "https://circusiloveyou.com/en/", es: "https://circusiloveyou.com/en/", de: "https://circusiloveyou.com/en/" },
-            },
-            {
               label: "Trankilesha",
               links: [
                 { name: "YouTube", href: "https://www.youtube.com/@trankilesha" },
@@ -997,17 +1049,6 @@ window.CV_DATA = {
               ],
             },
             { label: "Kokowumba and Friends, “Tala Kumanima”", detail: "YouTube", href: "https://www.youtube.com/watch?v=2ZM70dXNTuk" },
-            {
-              label: "Double Take Cinematic Circus, Jump Cut",
-              links: [
-                { name: { en: "Website", fr: "Site web", el: "Ιστότοπος", es: "Sitio web", de: "Website" }, href: "https://www.doubletakecinematiccircus.com/jumpcut" },
-                {
-                  name: { en: "show credits", fr: "équipe artistique", el: "συντελεστές", es: "ficha artística", de: "künstlerisches Team" },
-                  href: "https://rosetaplasencia.com/fr/choregraphe/jump-cut/",
-                },
-              ],
-            },
-            { label: "RandoVeloForro", detail: "Instagram", href: "https://www.instagram.com/madame.forro/reel/Cj31PWqI4LV/" },
             {
               label: "Baklawa Music, Maghreb Construction",
               links: [
@@ -1034,19 +1075,19 @@ window.CV_DATA = {
         de: "Ingenieur der École Centrale de Lyon",
       },
       standfirst: {
-        en: "Eight years in industry, most of them in aerospace: flight data analysis for Airbus, ground systems for Astrium, turbine blade production for SNECMA.",
-        fr: "Huit ans dans l’industrie, surtout l’aéronautique et le spatial : analyse de données de vol pour Airbus, moyens sol pour Astrium, production d’aubes de turbine pour SNECMA.",
-        el: "Οκτώ χρόνια στη βιομηχανία, κυρίως στην αεροδιαστημική: ανάλυση δεδομένων πτήσης για την Airbus, επίγεια συστήματα για την Astrium, παραγωγή πτερυγίων στροβίλου για τη SNECMA.",
-        es: "Ocho años en la industria, sobre todo aeroespacial: análisis de datos de vuelo para Airbus, segmento terreno para Astrium, producción de álabes de turbina para SNECMA.",
-        de: "Acht Jahre in der Industrie, überwiegend in der Luft- und Raumfahrt: Flugdatenanalyse für Airbus, Bodensysteme für Astrium, Fertigung von Turbinenschaufeln für SNECMA.",
+        en: "Ten years in industry, most of them in aerospace: engine programme management and flight data analysis for Airbus, ground systems for Astrium, turbine blade production for SNECMA.",
+        fr: "Dix ans dans l’industrie, surtout l’aéronautique et le spatial : gestion de programme moteurs et analyse de données de vol pour Airbus, moyens sol pour Astrium, production d’aubes de turbine pour SNECMA.",
+        el: "Δέκα χρόνια στη βιομηχανία, κυρίως στην αεροδιαστημική: διαχείριση προγράμματος κινητήρων και ανάλυση δεδομένων πτήσης για την Airbus, επίγεια συστήματα για την Astrium, παραγωγή πτερυγίων στροβίλου για τη SNECMA.",
+        es: "Diez años en la industria, sobre todo aeroespacial: gestión de programa de motores y análisis de datos de vuelo para Airbus, segmento terreno para Astrium, producción de álabes de turbina para SNECMA.",
+        de: "Zehn Jahre in der Industrie, überwiegend in der Luft- und Raumfahrt: Triebwerks-Programmmanagement und Flugdatenanalyse für Airbus, Bodensysteme für Astrium, Fertigung von Turbinenschaufeln für SNECMA.",
       },
       figures: [
         {
-          value: "8",
-          label: { en: "years as an engineer, 2004–2012", fr: "ans d’ingénierie, 2004–2012", el: "χρόνια ως μηχανικός, 2004–2012", es: "años como ingeniero, 2004–2012", de: "Jahre als Ingenieur, 2004–2012" },
+          value: "10",
+          label: { en: "years as an engineer, 2004–2014", fr: "ans d’ingénierie, 2004–2014", el: "χρόνια ως μηχανικός, 2004–2014", es: "años como ingeniero, 2004–2014", de: "Jahre als Ingenieur, 2004–2014" },
         },
         {
-          value: "5+",
+          value: "7+",
           label: {
             en: "years in aerospace: Airbus, Astrium, SNECMA",
             fr: "ans dans l’aéronautique et le spatial : Airbus, Astrium, SNECMA",
@@ -1071,6 +1112,48 @@ window.CV_DATA = {
           type: "log",
           title: { en: "Career", fr: "Parcours", el: "Επαγγελματική πορεία", es: "Trayectoria", de: "Werdegang" },
           rows: [
+            {
+              when: "2012–2014",
+              title: {
+                en: "Programme engineer, A320ceo propulsion",
+                fr: "Ingénieur programme, propulsion A320ceo",
+                el: "Μηχανικός προγράμματος, πρόωση A320ceo",
+                es: "Ingeniero de programa, propulsión A320ceo",
+                de: "Programmingenieur, Antrieb A320ceo",
+              },
+              org: { en: "Aéroconseil, for Airbus", fr: "Aéroconseil, pour Airbus", el: "Aéroconseil, για την Airbus", es: "Aéroconseil, para Airbus", de: "Aéroconseil, für Airbus" },
+              place: { en: "Toulouse", fr: "Toulouse", el: "Τουλούζη", es: "Toulouse", de: "Toulouse" },
+              detail: {
+                en: "In the chief engineer’s team",
+                fr: "Au sein de l’équipe de l’ingénieur en chef",
+                el: "Στην ομάδα του αρχιμηχανικού",
+                es: "En el equipo del ingeniero jefe",
+                de: "Im Team des Chefingenieurs",
+              },
+              points: [
+                {
+                  en: "Project management of modifications to the CFM56, IAE V2500 and PW6000 engines",
+                  fr: "Gestion de projet des modifications des moteurs CFM56, IAE V2500 et PW6000",
+                  el: "Διαχείριση έργων τροποποιήσεων των κινητήρων CFM56, IAE V2500 και PW6000",
+                  es: "Gestión de proyectos de modificaciones de los motores CFM56, IAE V2500 y PW6000",
+                  de: "Projektmanagement von Änderungen an den Triebwerken CFM56, IAE V2500 und PW6000",
+                },
+                {
+                  en: "Interface between design office, laboratory, flight tests, MAP, procurement, configuration management and customer support",
+                  fr: "Interface entre bureau d’études, laboratoire, essais en vol, MAP, achats, gestion de configuration et support client",
+                  el: "Διασύνδεση γραφείου μελετών, εργαστηρίου, δοκιμών πτήσης, MAP, προμηθειών, διαχείρισης διαμόρφωσης και υποστήριξης πελατών",
+                  es: "Interfaz entre oficina técnica, laboratorio, ensayos en vuelo, MAP, compras, gestión de la configuración y soporte al cliente",
+                  de: "Schnittstelle zwischen Konstruktion, Labor, Flugversuch, MAP, Einkauf, Konfigurationsmanagement und Kundensupport",
+                },
+                {
+                  en: "Organised and coordinated certification flight test campaigns",
+                  fr: "Organisation et coordination de campagnes d’essais en vol de certification",
+                  el: "Οργάνωση και συντονισμός εκστρατειών δοκιμών πτήσης πιστοποίησης",
+                  es: "Organización y coordinación de campañas de ensayos en vuelo de certificación",
+                  de: "Organisation und Koordination von Zertifizierungs-Flugversuchskampagnen",
+                },
+              ],
+            },
             {
               when: "2009–2012",
               title: {
@@ -1330,6 +1413,13 @@ window.CV_DATA = {
           title: { en: "Further training", fr: "Formations complémentaires", el: "Πρόσθετη εκπαίδευση", es: "Formación complementaria", de: "Weiterbildung" },
           items: [
             {
+              en: "Airbus training, configuration management tools ICC and ACC, 2013",
+              fr: "Formation Airbus aux outils de gestion de configuration ICC et ACC, 2013",
+              el: "Εκπαίδευση Airbus στα εργαλεία διαχείρισης διαμόρφωσης ICC και ACC, 2013",
+              es: "Formación Airbus en las herramientas de gestión de la configuración ICC y ACC, 2013",
+              de: "Airbus-Schulung zu den Konfigurationsmanagement-Werkzeugen ICC und ACC, 2013",
+            },
+            {
               en: "Airbus training, ATA 24, 28, 31 and 7x, 2010",
               fr: "Formations Airbus ATA 24, 28, 31 et 7x, 2010",
               el: "Εκπαίδευση Airbus, ATA 24, 28, 31 και 7x, 2010",
@@ -1359,6 +1449,13 @@ window.CV_DATA = {
           items: [
             { en: "CAD: Catia V5, SolidWorks, AutoCAD, Mecamaster", fr: "CAO : Catia V5, SolidWorks, AutoCAD, Mecamaster", el: "CAD: Catia V5, SolidWorks, AutoCAD, Mecamaster", es: "CAD: Catia V5, SolidWorks, AutoCAD, Mecamaster", de: "CAD: Catia V5, SolidWorks, AutoCAD, Mecamaster" },
             { en: "PDM / PLM: Enovia, Product Manager", fr: "PDM / PLM : Enovia, Product Manager", el: "PDM / PLM: Enovia, Product Manager", es: "PDM / PLM: Enovia, Product Manager", de: "PDM / PLM: Enovia, Product Manager" },
+            {
+              en: "Configuration management: ICC, ACC",
+              fr: "Gestion de configuration : ICC, ACC",
+              el: "Διαχείριση διαμόρφωσης: ICC, ACC",
+              es: "Gestión de la configuración: ICC, ACC",
+              de: "Konfigurationsmanagement: ICC, ACC",
+            },
             {
               en: "Flight data (FDA, FDM, FOQA): Airfase, FDOAT, FlightScape, Visage",
               fr: "Données de vol (FDA, FDM, FOQA) : Airfase, FDOAT, FlightScape, Visage",

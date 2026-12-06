@@ -66,6 +66,7 @@ const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "
 // case.
 const ROUTE_WORDS = {
   crusing: "Cruising",
+  aigina: "Aigina",
   egina: "Aigina",
   egine: "Aigina",
   lefkada: "Lefkas",

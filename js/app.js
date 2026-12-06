@@ -247,7 +247,8 @@
       "ol",
       { className: classes },
       block.rows.map((row) => {
-        const where = [t(row.org), t(row.place)].filter(Boolean).join(", ");
+        const org = row.org && row.href ? h("a", { href: t(row.href) }, t(row.org)) : t(row.org);
+        const where = [org, t(row.place)].filter(Boolean).map((part, index) => [index > 0 ? ", " : "", part]);
         return h(
           "li",
           { className: "log__row" },
@@ -256,7 +257,7 @@
             "div",
             { className: "log__what" },
             h("p", { className: "log__title" }, t(row.title)),
-            where ? h("p", { className: "log__where" }, where) : null,
+            where.length ? h("p", { className: "log__where" }, where) : null,
             row.detail ? h("p", { className: "log__detail" }, t(row.detail)) : null,
             row.points ? h("ul", { className: "log__points" }, row.points.map((point) => h("li", null, t(point)))) : null
           ),
@@ -634,6 +635,7 @@
     log: renderLog,
     list: (block) => h("ul", { className: "list" }, block.items.map((item) => h("li", null, t(item)))),
     text: (block) => h("p", { className: "block__text" }, t(block.text)),
+    offWatch: (block) => [h("p", { className: "block__text" }, t(block.text)), block.links ? renderLinks(block.links) : null],
     note: (block) => h("p", { className: "note" }, t(block.text)),
     links: (block) => renderLinks(block.items),
     references: (block) => [
@@ -674,10 +676,29 @@
           h(
             "aside",
             { className: "profile__aside", "aria-label": fill(t(data.ui.detailsLabel), { profile: t(profile.label) }) },
-            profile.aside.map(renderBlock)
+            profile.aside.map(renderBlock),
+            // The off-watch band once more, as the last block of the aside: the screen shows the
+            // band at the foot of the profile, paper shows this block, where the column has room.
+            renderBlock({ type: "offWatch", ...data.person.offWatch })
           )
         ),
         profile.wide?.length ? h("div", { className: "profile__wide" }, profile.wide.map(renderBlock)) : null
+      ),
+      renderOffWatch(data.person.offWatch)
+    );
+  }
+
+  /** The band at the foot of every profile: what he does off watch, and the pages that show it. */
+  function renderOffWatch({ title, text, links }) {
+    return h(
+      "section",
+      { className: "off-watch" },
+      h(
+        "div",
+        { className: "wrap off-watch__inner" },
+        h("h3", { className: "off-watch__title" }, t(title)),
+        h("p", { className: "off-watch__text" }, t(text)),
+        links ? renderLinks(links, "links links--off-watch") : null
       )
     );
   }
