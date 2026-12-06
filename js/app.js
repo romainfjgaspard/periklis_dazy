@@ -248,7 +248,8 @@
       { className: classes },
       block.rows.map((row) => {
         const org = row.org && row.href ? h("a", { href: t(row.href) }, t(row.org)) : t(row.org);
-        const where = [org, t(row.place)].filter(Boolean).map((part, index) => [index > 0 ? ", " : "", part]);
+        const title = row.orgInTitle && org ? [t(row.title), ", ", org] : t(row.title);
+        const where = [row.orgInTitle ? null : org, t(row.place)].filter(Boolean).map((part, index) => [index > 0 ? ", " : "", part]);
         return h(
           "li",
           { className: "log__row" },
@@ -256,7 +257,7 @@
           h(
             "div",
             { className: "log__what" },
-            h("p", { className: "log__title" }, t(row.title)),
+            h("p", { className: "log__title" }, title),
             where.length ? h("p", { className: "log__where" }, where) : null,
             row.detail ? h("p", { className: "log__detail" }, t(row.detail)) : null,
             row.points ? h("ul", { className: "log__points" }, row.points.map((point) => h("li", null, t(point)))) : null

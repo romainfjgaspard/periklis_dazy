@@ -12,8 +12,9 @@
  *
  * Block types, for the "main" and "aside" columns of a profile, and for its optional "wide" list,
  * whose blocks run across both columns under them:
- *   log         rows of { when, title, org, href, place, detail, points, duration }, all optional but
- *               title; href makes the org a link to its page
+ *   log         rows of { when, title, org, href, orgInTitle, place, detail, points, duration }, all
+ *               optional but title; href makes the org a link to its page, and orgInTitle sets the
+ *               org after the title, on its line, rather than on a line of its own
  *   list        items: texts
  *   text        text: one paragraph
  *   note        text: one paragraph set apart, for what is available on request
@@ -38,6 +39,16 @@
 
 // Weeks skippering charters, from the days of the logbook: a figure, and the duration of its log row.
 const skipperCharterWeeks = { logbook: "days", where: { role: "skipper", purpose: "charter" }, per: 7 };
+
+// The pages of the companies that rows of more than one profile or block name.
+const circusILoveYouPage = {
+  en: "https://circusiloveyou.com/en/",
+  fr: "https://circusiloveyou.com/fr/",
+  el: "https://circusiloveyou.com/en/",
+  es: "https://circusiloveyou.com/en/",
+  de: "https://circusiloveyou.com/en/",
+};
+const seaclownPage = "https://seaclowncircus.wordpress.com/";
 
 window.CV_DATA = {
   languages: [
@@ -247,6 +258,8 @@ window.CV_DATA = {
               when: "2020, 2022",
               title: { en: "Skipper", fr: "Skipper", el: "Σκίπερ", es: "Patrón", de: "Skipper" },
               org: "Seaclown Sailing Circus",
+              href: seaclownPage,
+              orgInTitle: true,
               detail: {
                 en: "Greece: Ionian Sea in 2020, Sporades in 2022",
                 fr: "Grèce : mer Ionienne en 2020, Sporades en 2022",
@@ -260,6 +273,8 @@ window.CV_DATA = {
               when: "2018",
               title: { en: "Flotilla skipper", fr: "Skipper de flottille", el: "Σκίπερ φλοτίλας", es: "Patrón de flotilla", de: "Flottillenskipper" },
               org: "Seafarer",
+              href: "https://seafarersailing.co.uk/flotillas/",
+              orgInTitle: true,
               detail: { en: "Greece: Ionian Sea", fr: "Grèce : mer Ionienne", el: "Ελλάδα: Ιόνιο", es: "Grecia: mar Jónico", de: "Griechenland: Ionisches Meer" },
               duration: { en: "8 weeks", fr: "8 semaines", el: "8 εβδομάδες", es: "8 semanas", de: "8 Wochen" },
             },
@@ -273,6 +288,7 @@ window.CV_DATA = {
                 es: "De Lisboa a Cancún, haciendo barco-stop en seis barcos distintos",
                 de: "Von Lissabon nach Cancún, Hand gegen Koje auf sechs verschiedenen Booten",
               },
+              duration: { en: "3 months", fr: "3 mois", el: "3 μήνες", es: "3 meses", de: "3 Monate" },
             },
           ],
         },
@@ -804,6 +820,7 @@ window.CV_DATA = {
               when: "2020–2023",
               title: { en: "Skipper and band leader", fr: "Skipper et chef d’orchestre", el: "Σκίπερ και αρχηγός μπάντας", es: "Patrón y líder de la banda", de: "Skipper und Bandleader" },
               org: "Seaclown Sailing Circus",
+              href: seaclownPage,
               detail: {
                 en: "Cabaret show travelling on sailing boats",
                 fr: "Spectacle de cabaret itinérant à bord de voiliers",
@@ -817,6 +834,7 @@ window.CV_DATA = {
               when: "2019, 2021, 2022",
               title: { en: "Musician and acrobat", fr: "Musicien et acrobate", el: "Μουσικός και ακροβάτης", es: "Músico y acróbata", de: "Musiker und Akrobat" },
               org: "Circus I Love You",
+              href: circusILoveYouPage,
               detail: {
                 en: "Contemporary circus without animals, touring Europe",
                 fr: "Cirque contemporain sans animaux, en tournée en Europe",
@@ -844,6 +862,7 @@ window.CV_DATA = {
               when: "2018",
               title: { en: "Hot jazz on the high seas", fr: "Du hot jazz en haute mer", el: "Hot jazz στην ανοιχτή θάλασσα", es: "Hot jazz en alta mar", de: "Hot Jazz auf hoher See" },
               org: "Honky Tonk",
+              href: "https://honkytonksail.com/",
               detail: {
                 en: "Sailing from Ireland to France",
                 fr: "En naviguant de l’Irlande à la France",
@@ -869,7 +888,7 @@ window.CV_DATA = {
                 de: "Einstündige Musik für „I Love You Two“",
               },
               org: "Circus I Love You",
-              href: { en: "https://circusiloveyou.com/en/", fr: "https://circusiloveyou.com/fr/", el: "https://circusiloveyou.com/en/", es: "https://circusiloveyou.com/en/", de: "https://circusiloveyou.com/en/" },
+              href: circusILoveYouPage,
               detail: {
                 en: "Composed, arranged, taught and performed, for a six-piece combo",
                 fr: "Composée, arrangée, transmise et jouée, pour un combo de six musiciens",
@@ -1031,7 +1050,7 @@ window.CV_DATA = {
           title: { en: "Listen and watch", fr: "À écouter, à voir", el: "Ακούστε και δείτε", es: "Escuchar y ver", de: "Hören und sehen" },
           items: [
             {
-              label: "Cesar B., “The Queen of Bithynia” (feat. Periklis Dazy)",
+              label: "Cesar B., “The Queen of Bithynia”",
               links: [
                 { name: "YouTube", href: "https://www.youtube.com/watch?v=oC4n3jdDhMg" },
                 { name: "Deezer", href: "https://www.deezer.com/artist/6955245" },
@@ -1048,14 +1067,8 @@ window.CV_DATA = {
                 { name: "AD'HOC", href: "https://www.adhocmusic.com/trankilesha" },
               ],
             },
-            { label: "Kokowumba and Friends, “Tala Kumanima”", detail: "YouTube", href: "https://www.youtube.com/watch?v=2ZM70dXNTuk" },
-            {
-              label: "Baklawa Music, Maghreb Construction",
-              links: [
-                { name: "Spotify", href: "https://open.spotify.com/album/6uEHliPZ0pbxDPoKU7MFIx" },
-                { name: "SoundCloud", href: "https://soundcloud.com/baklawamusic/sets/album-maghreb-construction" },
-              ],
-            },
+            { label: "Kokowumba & Friends, “Tala Kumanima”", detail: "YouTube", href: "https://www.youtube.com/watch?v=2ZM70dXNTuk" },
+            { label: "Baklawa Music, Maghreb Construction", detail: "Spotify", href: "https://open.spotify.com/album/6uEHliPZ0pbxDPoKU7MFIx" },
             { label: "Baklawa Music, “Ballade pour Violonicelle”", detail: "YouTube", href: "https://www.youtube.com/watch?v=l3VtZ_eIq3U" },
             { label: "Red Rooms Records", detail: "YouTube", href: "https://www.youtube.com/watch?v=Tk71I5y6XV4" },
           ],

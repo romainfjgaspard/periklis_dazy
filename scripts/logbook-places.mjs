@@ -62,6 +62,8 @@ export const POINTS = {
   // The strait between Kea and Kythnos, which the way from the south of Syros to Lavrio takes
   // rather than rounding the north of Kea.
   "between Kea and Kythnos": [37.51, 24.39],
+  // Off the southern tip of Syros, for a way out of Ermoupoli that rounds the island to the south.
+  "south of Syros": [37.345, 24.88],
 };
 
 // Keyed by the itinerary as the page shows it, in lower case: update-logbook.mjs puts " - " between
@@ -104,7 +106,8 @@ export const ITINERARIES = {
   "sailing course": { cruise: "Nea Peramos" },
   "souda - palaiochora": { passage: ["Souda", "Palaiochora"] },
   "sporades greece": { cruise: "Sporades" },
-  "syros - aigina": { passage: ["Syros", "Aegina"] },
+  // Round the south of Syros, then through the strait between Kea and Kythnos.
+  "syros - aigina": { passage: ["Syros", "south of Syros", "Aegina"] },
   "syros naxos amorgos syros": { cruise: "Syros" },
   "syros weekly cruise": { cruise: "Syros" },
   // A cruise of the islands of South Brittany, out of Vannes and back: its disc lies on their bay.
