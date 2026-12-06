@@ -1069,7 +1069,7 @@ window.CV_DATA = {
             },
             { label: "Kokowumba & Friends, “Tala Kumanima”", detail: "YouTube", href: "https://www.youtube.com/watch?v=2ZM70dXNTuk" },
             { label: "Baklawa Music, Maghreb Construction", detail: "Spotify", href: "https://open.spotify.com/album/6uEHliPZ0pbxDPoKU7MFIx" },
-            { label: "Baklawa Music, “Ballade pour Violonicelle”", detail: "YouTube", href: "https://www.youtube.com/watch?v=l3VtZ_eIq3U" },
+            { label: "Baklawa Music", detail: "YouTube", href: "https://www.youtube.com/watch?v=l3VtZ_eIq3U" },
             { label: "Red Rooms Records", detail: "YouTube", href: "https://www.youtube.com/watch?v=Tk71I5y6XV4" },
           ],
         },
